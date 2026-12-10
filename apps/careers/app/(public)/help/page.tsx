@@ -24,9 +24,11 @@ export default function Page() {
           {helpTopics.map((topic) => {
             const Icon = topicIcons[topic.id];
             return (
-              <li key={topic.id}>
-                <a href={`#topic-${topic.id}`} className="flex h-full items-center gap-4 rounded-lg border border-line bg-white p-5 hover:border-line-strong">
-                  <Icon aria-hidden="true" className="size-7 shrink-0" strokeWidth={1.4} />
+              <li key={topic.id} data-reveal="up">
+                <a href={`#topic-${topic.id}`} className="lift flex h-full items-center gap-4 rounded-lg border border-line bg-white p-5">
+                  <span className="chip flex size-11 shrink-0 items-center justify-center rounded-lg">
+                    <Icon aria-hidden="true" className="size-7" strokeWidth={1.4} />
+                  </span>
                   <span className="flex-1">
                     <span className="block font-medium">{topic.title}</span>
                     <span className="block text-sm text-muted">{topic.text}</span>
@@ -46,10 +48,10 @@ export default function Page() {
             {articles
               .filter((a) => a.faq)
               .map((a) => (
-                <details key={a.slug} className="group rounded-lg border border-line bg-white px-5">
+                <details key={a.slug} data-reveal="up" className="group rounded-lg border border-line bg-white px-5 transition-colors duration-300 hover:border-line-strong">
                   <summary className="flex min-h-11 cursor-pointer items-center justify-between gap-3 text-sm font-medium [&::-webkit-details-marker]:hidden">
                     {a.title}
-                    <Plus aria-hidden="true" className="size-4 shrink-0 transition-transform group-open:rotate-45" />
+                    <Plus aria-hidden="true" className="size-4 shrink-0 transition-transform duration-500 ease-glide group-open:rotate-45" />
                   </summary>
                   <p className="pb-2 text-sm text-muted">{a.body[0]}</p>
                   <Link href={`/help/${a.slug}`} className="mb-3 inline-flex min-h-6 items-center text-sm font-semibold text-blue">
@@ -59,7 +61,7 @@ export default function Page() {
               ))}
           </div>
         </div>
-        <div className="relative overflow-hidden rounded-lg bg-navy p-7 text-white">
+        <div data-reveal="right" className="relative overflow-hidden rounded-lg bg-navy p-7 text-white">
           <Image src="/images/panel-dark.webp" alt="" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover opacity-60" />
           <div className="relative">
             <p className="text-xs font-bold uppercase tracking-widest">Still need help?</p>
@@ -89,14 +91,14 @@ export default function Page() {
 
       <section className="container-page grid gap-8 border-t border-line py-8 sm:grid-cols-2 lg:grid-cols-4">
         {helpTopics.map((topic) => (
-          <div key={topic.id} id={`topic-${topic.id}`} className="scroll-mt-20">
+          <div key={topic.id} id={`topic-${topic.id}`} data-reveal="up" className="scroll-mt-20">
             <h2 className="text-xl">{topic.title}</h2>
             <ul className="mt-2">
               {articles
                 .filter((a) => a.topic === topic.id)
                 .map((a) => (
                   <li key={a.slug}>
-                    <Link href={`/help/${a.slug}`} className="inline-flex min-h-8 items-center text-sm hover:text-blue">
+                    <Link href={`/help/${a.slug}`} className="sweep inline-flex min-h-8 items-center text-sm hover:text-blue">
                       {a.title}
                     </Link>
                   </li>

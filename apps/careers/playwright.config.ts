@@ -8,7 +8,7 @@ export default defineConfig({
   testDir: "tests/e2e",
   fullyParallel: true,
   reporter: "list",
-  use: { baseURL: "http://localhost:3100", channel: channel || undefined, trace: "retain-on-failure" },
+  use: { baseURL: "http://localhost:3100", channel: channel || undefined, trace: "retain-on-failure", contextOptions: { reducedMotion: "reduce" } },
   projects: [{ name: "desktop", use: { ...devices["Desktop Chrome"], channel: channel || undefined, viewport: { width: 1440, height: 900 } } }],
   webServer: { command: "pnpm exec next start -p 3100", url: "http://localhost:3100", reuseExistingServer: !process.env.CI, timeout: 120_000 },
 });

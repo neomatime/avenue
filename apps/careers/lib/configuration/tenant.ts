@@ -13,7 +13,8 @@ export const tenant = {
   },
   organisationLogo: "/brand/himark-wordmark-white.png",
   monogram: "/brand/derived/avenue-monogram.png",
-  favicon: "/brand/favicon.png",
+  favicon: "/brand/icon.png",
+  appleIcon: "/brand/apple-icon.png",
   colours: { primary: "#0f2849", secondary: "#0038c5" },
   /** Visual match to the references; no font file was supplied. */
   typography: "Figtree",

@@ -2,11 +2,11 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "./cn";
 
 const variants = cva(
-  "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-60",
+  "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-[background-color,border-color,color,box-shadow,translate] duration-300 ease-out active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60",
   {
     variants: {
       variant: {
-        primary: "bg-navy text-white hover:bg-navy-deep",
+        primary: "bg-navy text-white hover:bg-navy-deep hover:shadow-raised",
         outline: "border border-line-strong bg-white text-ink hover:border-navy hover:bg-ice-soft",
         inverse: "border border-white/70 text-white hover:bg-white/10",
         light: "bg-white text-ink hover:bg-ice",

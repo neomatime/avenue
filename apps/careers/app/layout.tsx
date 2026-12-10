@@ -1,6 +1,7 @@
 import "@fontsource-variable/figtree";
 import type { Metadata, Viewport } from "next";
 import type { CSSProperties, ReactNode } from "react";
+import { ScrollReveal } from "@/components/motion/scroll-reveal";
 import { DemoProvider } from "@/features/demo-state";
 import { tenant } from "@/lib/configuration/tenant";
 import "./globals.css";
@@ -8,7 +9,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: { default: `Careers at ${tenant.name} | ${tenant.productName}`, template: `%s | ${tenant.productName}` },
   description: tenant.hero.text,
-  icons: { icon: tenant.favicon },
+  icons: { icon: tenant.favicon, apple: tenant.appleIcon },
   // Demonstration build with fictional vacancies: keep it out of search engines.
   robots: { index: false, follow: false },
 };
@@ -24,6 +25,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           Skip to content
         </a>
         <DemoProvider>{children}</DemoProvider>
+        <ScrollReveal />
       </body>
     </html>
   );

@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "@avenue/design-tokens/theme.css";
+@import "./motion.css";
 @source "../../../packages/ui/src";
 
 @layer base {
@@ -45,21 +46,6 @@
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-}
-
-@theme {
-  --animate-fade: fade 180ms var(--ease-soft);
-  --animate-drawer: drawer 240ms var(--ease-soft);
-  @keyframes fade {
-    from {
-      opacity: 0;
-    }
-  }
-  @keyframes drawer {
-    from {
-      transform: translateX(100%);
-    }
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

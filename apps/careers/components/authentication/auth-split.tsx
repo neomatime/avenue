@@ -14,7 +14,7 @@ const perks = [
 export function AuthSplit({ title, text, image, eyebrow, heading, intro, children }: Props) {
   return (
     <div className="grid flex-1 lg:grid-cols-[54%_46%]">
-      <div className="relative isolate hidden bg-navy-deep text-white lg:flex lg:flex-col lg:justify-between lg:p-14">
+      <div className="hero-image relative isolate hidden overflow-hidden bg-navy-deep text-white lg:flex lg:flex-col lg:justify-between lg:p-14">
         <Image src={image} alt="" fill priority sizes="54vw" className="-z-10 object-cover" />
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-r from-navy-deep/90 via-navy-deep/55 to-transparent" />
         <div>
@@ -31,7 +31,7 @@ export function AuthSplit({ title, text, image, eyebrow, heading, intro, childre
         </ul>
       </div>
       <div className="flex items-center justify-center px-5 py-10">
-        <div className="w-full max-w-md">
+        <div className="stagger w-full max-w-md">
           <p className="eyebrow">{eyebrow}</p>
           <h1 className="mt-1 text-4xl font-extralight sm:text-5xl">{heading}</h1>
           <p className="mb-6 mt-2 text-muted">{intro}</p>

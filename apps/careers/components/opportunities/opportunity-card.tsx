@@ -22,13 +22,13 @@ export function OpportunityCard({ opportunity: o, layout = "row", savedOn }: { o
   const href = `/opportunities/${o.slug}`;
   const category = categoryName(o.categorySlug);
   const title = (
-    <h3 className="text-lg">
+    <h3 className="text-lg transition-colors duration-300 group-hover:text-blue">
       <Link href={href} className="hover:text-blue">
         {o.title}
       </Link>
     </h3>
   );
-  const shell = "group rounded-lg border border-line bg-white transition-colors hover:border-line-strong";
+  const shell = "group lift rounded-lg border border-line bg-white";
   const arrow = (
     <Link href={href} aria-label={`View ${o.title}`} className={buttonClass({ variant: "outline", size: "icon", className: "border-line" })}>
       <ArrowRight aria-hidden="true" className="size-4" />
@@ -40,7 +40,7 @@ export function OpportunityCard({ opportunity: o, layout = "row", savedOn }: { o
       <article className={cn(shell, "flex h-full flex-col p-5")}>
         <div className="flex items-start justify-between gap-3">
           {title}
-          <ArrowRight aria-hidden="true" className="mt-1 size-4 shrink-0" />
+          <ArrowRight aria-hidden="true" className="mt-1 size-4 shrink-0 group-hover:text-blue" />
         </div>
         <p className="mt-1 flex-1 text-sm text-muted">{o.summary}</p>
         <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm">
@@ -89,7 +89,7 @@ export function OpportunityCard({ opportunity: o, layout = "row", savedOn }: { o
   return (
     <article className={cn(shell, "flex flex-wrap items-center gap-4 p-4 sm:px-6")}>
       {layout === "featured" && (
-        <span aria-hidden="true" className="hidden size-14 items-center justify-center rounded-lg bg-ice-soft sm:flex">
+        <span aria-hidden="true" className="hidden size-14 items-center justify-center rounded-lg bg-ice-soft chip sm:flex">
           <Image src={tenant.monogram} alt="" width={28} height={26} className="h-6 w-auto" />
         </span>
       )}

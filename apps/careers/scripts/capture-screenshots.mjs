@@ -40,6 +40,12 @@ const routes = {
   "34-account-notifications": "/account/notifications",
 };
 
+/** Picks from an AVENUE dropdown the way a person does. */
+async function choose(page, label, option) {
+  await page.getByLabel(label).click();
+  await page.getByRole("option", { name: option, exact: true }).click();
+}
+
 const browser = await chromium.launch({ channel: process.env.PW_CHANNEL ?? "msedge" });
 
 async function shoot(page, name, folder = "desktop") {
@@ -79,17 +85,17 @@ for (const [folder, viewport] of [["desktop", { width: 1440, height: 900 }], ["m
   for (const [label, value] of [[/^First name/, "Johannes"], [/^Last name/, "Mokoena"], [/^Email address/, "johannes.mokoena@example.com"], [/^Contact number/, "+27 72 000 0000"], [/^City/, "Johannesburg"]]) {
     await page.getByLabel(label).fill(value);
   }
-  await page.getByLabel(/^Country/).selectOption("South Africa");
-  await page.getByLabel(/^Province/).selectOption("Gauteng");
+  await choose(page, /^Country/, "South Africa");
+  await choose(page, /^Province/, "Gauteng");
   await page.getByRole("button", { name: "Continue" }).click();
   await page.getByText("Step 2 of 3").waitFor();
   await shoot(page, "24-apply-2-experience", folder);
   await page.locator("#cv").setInputFiles({ name: "Johannes_Mokoena_CV.pdf", mimeType: "application/pdf", buffer: Buffer.alloc(120_000, 1) });
   await page.getByText("Johannes_Mokoena_CV.pdf").waitFor();
-  await page.getByLabel(/^Highest qualification/).selectOption("Honours degree");
-  await page.getByLabel(/^Relevant years/).selectOption("3–5 years");
-  for (const label of [/financial modelling/, /advanced Excel/, /Power BI/, /authorised to work/]) await page.getByLabel(label).selectOption("Yes");
-  await page.getByLabel(/notice period/).selectOption("1 month");
+  await choose(page, /^Highest qualification/, "Honours degree");
+  await choose(page, /^Relevant years/, "3–5 years");
+  for (const label of [/financial modelling/, /advanced Excel/, /Power BI/, /authorised to work/]) await choose(page, label, "Yes");
+  await choose(page, /notice period/, "1 month");
   await page.getByRole("button", { name: "Continue" }).click();
   await page.getByRole("heading", { name: "Review your application" }).waitFor();
   await shoot(page, "25-apply-3-review", folder);

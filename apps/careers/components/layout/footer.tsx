@@ -19,7 +19,7 @@ export function Footer() {
             <ul className="flex flex-col gap-x-12 sm:flex-row sm:flex-wrap">
               {links.map((item) => (
                 <li key={item.href}>
-                  <Link href={item.href} className="inline-flex min-h-11 items-center text-sm hover:underline">
+                  <Link href={item.href} className="inline-flex min-h-11 items-center text-sm sweep">
                     {item.label}
                   </Link>
                 </li>
@@ -32,7 +32,7 @@ export function Footer() {
           <ul className="flex flex-wrap gap-x-5">
             {tenant.footer.links.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className="inline-flex min-h-6 items-center hover:underline">
+                <Link href={item.href} className="sweep inline-flex min-h-6 items-center hover:text-white">
                   {item.label}
                 </Link>
               </li>

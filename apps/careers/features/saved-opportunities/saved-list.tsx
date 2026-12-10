@@ -35,7 +35,7 @@ export function SavedList() {
       ) : shown.length === 0 ? (
         <EmptyState title="No saved roles match your search" />
       ) : (
-        <ul className="space-y-2.5">
+        <ul className="stagger space-y-2.5">
           {shown.map(({ opportunity, savedOn }) => (
             <li key={opportunity!.slug}>
               <OpportunityCard opportunity={opportunity!} layout="saved" savedOn={savedOn} />

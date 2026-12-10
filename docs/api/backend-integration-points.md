@@ -6,7 +6,7 @@ This phase is frontend only. Each item below is simulated in the browser.
 | --- | --- | --- |
 | Published vacancies, categories, search | `lib/mock-services/opportunities.ts`, `lib/mock-data` | Tenant-scoped read API with search, filter, sort and paging; closing dates |
 | Tenant configuration and branding | `lib/configuration/tenant.ts` | Tenant resolution and configuration |
-| Sign in, create account, sign out | `demoSignIn` | Identity provider (Microsoft Entra External ID), sessions, route protection |
+| Sign in, create account, sign out | `demoSignIn` | Identity provider (the brief names Microsoft Entra External ID) with LinkedIn and Google sign-in, sessions, route protection |
 | Email verification and recovery | `demoSendVerification`, `demoVerifyCode` (any 6 digits), `demoRequestRecovery` | Real email delivery and one-time codes with expiry and rate limits |
 | Application drafts | In memory (`features/demo-state.tsx`) | Saved drafts that survive a reload (PRD CAR-APP-005 is not met until then) |
 | Application submission | `demoSubmitApplication` (reference made in the browser) | Server validation, duplicate prevention, server-issued reference |

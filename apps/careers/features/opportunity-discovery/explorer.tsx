@@ -180,7 +180,7 @@ function ExplorerView({ items, layout = "row", noun = "Opportunities", heading, 
               Try a different keyword or remove some filters.
             </EmptyState>
           ) : (
-            <ul className={cn("grid gap-2.5", grid && "sm:grid-cols-2 xl:grid-cols-3")}>
+            <ul className={cn("stagger grid gap-2.5", grid && "sm:grid-cols-2 xl:grid-cols-3")}>
               {page.items.map((o) => (
                 <li key={o.slug}>
                   <OpportunityCard opportunity={o} layout={grid ? "tile" : layout} />

@@ -1,6 +1,6 @@
 // Derives temporary brand and photo assets from the approved reference screenshots.
 // Replace public/brand and public/images with the original artwork when supplied.
-import { mkdir } from "node:fs/promises";
+import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
@@ -92,11 +92,34 @@ for (const [name, width] of [["avenue-wordmark-navy", 640], ["avenue-wordmark-wh
   console.log(name, w, h);
 }
 
-const monogram = await sharp(path.join(derived, "avenue-monogram.png")).toBuffer();
-await sharp(monogram)
-  .resize(48, 48, { fit: "contain", background: "#ffffff00" })
-  .extend({ top: 8, bottom: 8, left: 8, right: 8, background: "#ffffffff" })
-  .flatten({ background: "#ffffff" })
-  .png()
-  .toFile(path.join(brand, "favicon.png"));
+// Browser icons come straight from the supplied monogram: transparent, filling the tile.
+const glyph = await sharp(path.join(brand, "avenue-monogram.png")).trim().toBuffer();
+const clear = "#ffffff00";
+const icon = async (size) => {
+  const pad = Math.max(0, Math.round(size * 0.03));
+  const inner = await sharp(glyph).resize(size - pad * 2, size - pad * 2, { fit: "contain", background: clear }).png().toBuffer();
+  return sharp(inner).extend({ top: pad, bottom: pad, left: pad, right: pad, background: clear }).png().toBuffer();
+};
+await writeFile(path.join(brand, "icon.png"), await icon(512));
+// iOS paints transparency black, so the home-screen icon sits on white.
+await sharp(await icon(152)).extend({ top: 14, bottom: 14, left: 14, right: 14, background: "#ffffff" }).flatten({ background: "#ffffff" }).png().toFile(path.join(brand, "apple-icon.png"));
+
+// favicon.ico (16, 32, 48 px), which browsers request on their own.
+const sizes = [16, 32, 48];
+const frames = await Promise.all(sizes.map(icon));
+const header = Buffer.alloc(6 + 16 * sizes.length);
+header.writeUInt16LE(1, 2);
+header.writeUInt16LE(sizes.length, 4);
+let offset = header.length;
+frames.forEach((image, i) => {
+  const entry = 6 + 16 * i;
+  header.writeUInt8(sizes[i], entry);
+  header.writeUInt8(sizes[i], entry + 1);
+  header.writeUInt16LE(1, entry + 4);
+  header.writeUInt16LE(32, entry + 6);
+  header.writeUInt32LE(image.length, entry + 8);
+  header.writeUInt32LE(offset, entry + 12);
+  offset += image.length;
+});
+await writeFile(path.join(brand, "../favicon.ico"), Buffer.concat([header, ...frames]));
 console.log(`Wrote ${Object.keys(photos).length} photos.`);

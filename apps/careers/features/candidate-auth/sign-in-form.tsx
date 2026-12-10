@@ -11,6 +11,7 @@ import { useDemo } from "@/features/demo-state";
 import { demoSignIn } from "@/lib/mock-services/candidate";
 import { email } from "@/lib/validation/application";
 import { PasswordInput } from "./password-input";
+import { SocialSignIn } from "./social-sign-in";
 
 const schema = z.object({ email, password: z.string().min(1, "Enter your password."), remember: z.boolean() });
 
@@ -34,17 +35,7 @@ export function SignInForm() {
       <Alert>
         <strong>Demonstration sign-in.</strong> No account is checked. Use any email and any password — never a real one.
       </Alert>
-      <button type="button" onClick={() => void enter()} className={buttonClass({ variant: "outline", className: "w-full justify-between" })}>
-        <span className="flex items-center gap-4">
-          <span aria-hidden="true" className="grid grid-cols-2 gap-0.5">
-            {["#f25022", "#7fba00", "#00a4ef", "#ffb900"].map((colour) => (
-              <span key={colour} className="size-2.5" style={{ background: colour }} />
-            ))}
-          </span>
-          Continue with Microsoft (demo)
-        </span>
-        <ArrowRight aria-hidden="true" className="size-4" />
-      </button>
+      <SocialSignIn onChoose={() => void enter()} />
       <p className="flex items-center gap-4 text-xs uppercase text-muted before:h-px before:flex-1 before:bg-line after:h-px after:flex-1 after:bg-line">or</p>
       <form method="post" noValidate onSubmit={handleSubmit(enter)} className="space-y-4">
         <Input {...register("email")} label="Email address" type="email" autoComplete="off" placeholder="Enter your email address" icon={<Mail />} error={errors.email?.message} />

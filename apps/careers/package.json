@@ -19,7 +19,6 @@
     "@avenue/ui": "workspace:*",
     "@fontsource-variable/figtree": "^5",
     "@hookform/resolvers": "^5",
-    "framer-motion": "^12",
     "lucide-react": "latest",
     "next": "^16",
     "react": "^19",

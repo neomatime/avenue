@@ -1,7 +1,6 @@
 "use client";
 
 import { Alert, EmptyState, buttonClass } from "@avenue/ui";
-import { MotionConfig, motion } from "framer-motion";
 import { ArrowLeft, Briefcase, Calendar, ChartNoAxesColumnIncreasing, Layers, MapPin } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -128,8 +127,7 @@ export function ApplicationWizard({ opportunity }: { opportunity: Opportunity })
             <>
               <Stepper current={step} />
               <div className="mt-6 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_19rem]">
-                <MotionConfig reducedMotion="user">
-                  <motion.div key={step} initial={{ opacity: 0, x: 12 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.22 }}>
+                <div key={step} className="step-enter">
                     {step === 0 && (
                       <>
                         <Alert className="mb-4">
@@ -181,8 +179,7 @@ export function ApplicationWizard({ opportunity }: { opportunity: Opportunity })
                         onSubmit={() => void submit()}
                       />
                     )}
-                  </motion.div>
-                </MotionConfig>
+                  </div>
 
                 <aside aria-label="Opportunity summary" className="rounded-lg border border-line bg-white p-5 lg:sticky lg:top-20">
                   <p className="eyebrow">Opportunity summary</p>

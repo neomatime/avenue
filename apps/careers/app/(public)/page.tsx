@@ -26,10 +26,10 @@ export default function LandingPage() {
   return (
     <>
       <section className="relative isolate bg-ice-soft">
-        <div className="relative h-52 sm:h-72 lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[62%] lg:[mask-image:linear-gradient(to_right,transparent,black_28%)]">
+        <div className="hero-image relative h-52 overflow-hidden sm:h-72 lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[62%] lg:[mask-image:linear-gradient(to_right,transparent,black_28%)]">
           <Image src={tenant.hero.image} alt="" fill priority sizes="(min-width: 1024px) 62vw, 100vw" className="object-cover" />
         </div>
-        <div className="container-page relative py-10 lg:py-16">
+        <div className="hero-copy container-page relative py-10 lg:py-16">
           <h1 className="max-w-xl text-5xl font-extralight sm:text-6xl">{tenant.hero.title}</h1>
           <p className="mt-4 max-w-md text-base">{tenant.hero.text}</p>
           <HeroSearch />
@@ -37,7 +37,7 @@ export default function LandingPage() {
       </section>
 
       <section className="container-page grid gap-6 py-10 xl:grid-cols-[19rem_minmax(0,1fr)]">
-        <div>
+        <div data-reveal="left">
           <p className="eyebrow">Featured opportunities</p>
           <h2 className="mt-1 text-3xl">Explore role opportunities at {tenant.name}.</h2>
           <p className="mt-2 text-sm text-muted">A curated selection of opportunities across our business and functions.</p>
@@ -47,7 +47,7 @@ export default function LandingPage() {
         </div>
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {featured.map((o) => (
-            <li key={o.slug}>
+            <li key={o.slug} data-reveal="scale">
               <OpportunityCard opportunity={o} layout="tile" />
             </li>
           ))}
@@ -55,10 +55,10 @@ export default function LandingPage() {
       </section>
 
       <section className="grid bg-white lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-        <div className="relative min-h-48">
-          <Image src="/images/building-sign-band.webp" alt="The HIMARK building" fill sizes="(min-width: 1024px) 42vw, 100vw" className="object-cover" />
+        <div data-reveal="left" className="relative min-h-48 overflow-hidden">
+          <Image src="/images/building-sign-band.webp" alt="The HIMARK building" fill sizes="(min-width: 1024px) 42vw, 100vw" className="drift object-cover" />
         </div>
-        <div className="px-5 py-8 sm:px-8">
+        <div data-reveal="right" className="px-5 py-8 sm:px-8">
           <p className="eyebrow">Life at {tenant.name}</p>
           <h2 className="mt-1 text-3xl">
             More than a job.
@@ -68,8 +68,8 @@ export default function LandingPage() {
             {lifeValues.map((value) => {
               const Icon = valueIcons[value.icon];
               return (
-                <li key={value.title} className="flex gap-3">
-                  <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-ice-soft text-blue">
+                <li key={value.title} data-reveal="up" className="chip-row flex gap-3">
+                  <span className="chip flex size-10 shrink-0 items-center justify-center rounded-lg bg-ice-soft text-blue">
                     <Icon aria-hidden="true" className="size-5" />
                   </span>
                   <div>
@@ -84,15 +84,15 @@ export default function LandingPage() {
       </section>
 
       <section className={`container-page ${band}`}>
-        <div>
+        <div data-reveal="left">
           <p className="eyebrow">Your career journey</p>
           <h2 className="mt-1 text-3xl">A simple, transparent application process.</h2>
         </div>
         <ol className="grid gap-6 sm:grid-cols-4 sm:gap-4">
           {journey.map(({ title, text, icon: Icon }, i) => (
-            <li key={title} className="relative flex gap-4 sm:block">
+            <li key={title} data-reveal="up" className="chip-row relative flex gap-4 sm:block">
               {i < journey.length - 1 && <span aria-hidden="true" className="absolute left-10 right-0 top-5 hidden h-px bg-blue/30 sm:block" />}
-              <span className={`relative flex size-10 shrink-0 items-center justify-center rounded-full border ${i === 0 ? "border-blue bg-blue text-white" : "border-line bg-white text-blue"}`}>
+              <span className={`chip relative flex size-10 shrink-0 items-center justify-center rounded-full border ${i === 0 ? "border-blue bg-blue text-white" : "border-line bg-white text-blue"}`}>
                 <Icon aria-hidden="true" className="size-4.5" />
               </span>
               <div>
@@ -105,14 +105,14 @@ export default function LandingPage() {
       </section>
 
       <section className={`container-page border-t border-line ${band}`}>
-        <div>
+        <div data-reveal="left">
           <p className="eyebrow">Career categories</p>
           <h2 className="mt-1 text-3xl">Find your area.</h2>
         </div>
         <ul className="grid gap-x-8 sm:grid-cols-2">
           {categories.map((c) => (
-            <li key={c.slug} className="border-b border-line">
-              <Link href={`/categories/${c.slug}`} className="flex min-h-14 items-center justify-between gap-3 hover:text-blue">
+            <li key={c.slug} data-reveal="up" className="border-b border-line">
+              <Link href={`/categories/${c.slug}`} className="nudge flex min-h-14 items-center justify-between gap-3 transition-colors duration-300 hover:text-blue">
                 <span className="text-lg font-light">{c.name}</span>
                 <span className="flex items-center gap-3 text-sm text-muted">
                   {open.filter((o) => o.categorySlug === c.slug).length} roles <ArrowRight aria-hidden="true" className="size-4" />
@@ -125,7 +125,7 @@ export default function LandingPage() {
 
       <section className="bg-white">
         <div className="container-page grid items-center gap-8 py-10 lg:grid-cols-[19rem_22rem_minmax(0,1fr)]">
-          <div>
+          <div data-reveal="left">
             <p className="eyebrow">Employee spotlight</p>
             <h2 className="mt-1 text-3xl">Real stories from our people.</h2>
             <p className="mt-2 text-sm text-muted">Hear from the people who make {tenant.name} a great place to build their careers.</p>
@@ -133,8 +133,10 @@ export default function LandingPage() {
               Life at {tenant.name}
             </Link>
           </div>
-          <Image src="/images/portrait-spotlight.webp" alt="" width={363} height={115} sizes="(min-width: 1024px) 352px, 100vw" className="h-44 w-full rounded-lg object-cover object-center" />
-          <figure>
+          <div data-reveal="scale" className="overflow-hidden rounded-lg">
+            <Image src="/images/portrait-spotlight.webp" alt="" width={363} height={115} sizes="(min-width: 1024px) 352px, 100vw" className="drift h-44 w-full object-cover object-center" />
+          </div>
+          <figure data-reveal="right">
             <blockquote className="text-xl font-light italic">“{spotlight.quote}”</blockquote>
             <figcaption className="mt-3 text-sm">
               <span className="font-semibold">— {spotlight.name}</span>

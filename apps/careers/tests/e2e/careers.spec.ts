@@ -4,6 +4,12 @@ import { expect, test, type Page } from "@playwright/test";
 const pdf = { name: "Test_CV.pdf", mimeType: "application/pdf", buffer: Buffer.from("%PDF-1.4 test") };
 const heading = (page: Page, name: string | RegExp) => page.getByRole("heading", { level: 1, name });
 
+/** Picks from an AVENUE dropdown the way a person does. */
+async function choose(page: Page, label: string | RegExp, option: string) {
+  await page.getByLabel(label).click();
+  await page.getByRole("option", { name: option, exact: true }).click();
+}
+
 test("landing page renders and search carries into All Opportunities", async ({ page }) => {
   await page.goto("/");
   await expect(heading(page, "Your next chapter starts here.")).toBeVisible();
@@ -94,8 +100,8 @@ test("application journey: validation, preserved data, review, verification, con
   await page.getByLabel(/^Last name/).fill("Example");
   await page.getByLabel(/^Email address/).fill("thandi@example.com");
   await page.getByLabel(/^Contact number/).fill("+27 72 111 2222");
-  await page.getByLabel(/^Country/).selectOption("South Africa");
-  await page.getByLabel(/^Province/).selectOption("Gauteng");
+  await choose(page, /^Country/, "South Africa");
+  await choose(page, /^Province/, "Gauteng");
   await page.getByLabel(/^City/).fill("Johannesburg");
   await page.getByRole("button", { name: "Continue" }).click();
 
@@ -108,12 +114,12 @@ test("application journey: validation, preserved data, review, verification, con
   await expect(page.getByText("Add your CV to continue.")).toBeVisible();
   await page.locator("#cv").setInputFiles(pdf);
   await expect(page.getByText("Test_CV.pdf")).toBeVisible();
-  await page.getByLabel(/^Highest qualification/).selectOption("Honours degree");
-  await page.getByLabel(/^Relevant years/).selectOption("3–5 years");
+  await choose(page, /^Highest qualification/, "Honours degree");
+  await choose(page, /^Relevant years/, "3–5 years");
   for (const label of [/financial modelling/, /advanced Excel/, /Power BI/, /authorised to work/]) {
-    await page.getByLabel(label).selectOption("Yes");
+    await choose(page, label, "Yes");
   }
-  await page.getByLabel(/notice period/).selectOption("1 month");
+  await choose(page, /notice period/, "1 month");
   await page.getByRole("button", { name: "Continue" }).click();
 
   await expect(page.getByRole("heading", { name: "Review your application" })).toBeVisible();
@@ -226,3 +232,37 @@ for (const path of routes) {
     expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
   });
 }
+
+test("dropdowns work by keyboard and keep their value", async ({ page }) => {
+  await page.goto("/");
+  const location = page.getByRole("combobox", { name: "Location" });
+  await location.focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("option", { name: "All Locations" })).toBeFocused();
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("Enter");
+  await expect(location).toHaveText("Johannesburg");
+  await page.getByRole("button", { name: "Search", exact: true }).click();
+  await expect(page).toHaveURL(/location=Johannesburg/);
+});
+
+test("sign-in offers LinkedIn and Google", async ({ page }) => {
+  await page.goto("/sign-in");
+  await expect(page.getByRole("button", { name: /Continue with Microsoft/ })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: /Continue with Google/ })).toBeVisible();
+  await page.getByRole("button", { name: /Continue with LinkedIn/ }).click();
+  await expect(page).toHaveURL(/account\/overview/);
+});
+
+test.describe("with motion enabled", () => {
+  test.use({ contextOptions: { reducedMotion: "no-preference" } });
+
+  test("content below the fold reveals as it is scrolled to", async ({ page }) => {
+    await page.goto("/");
+    const quote = page.locator("figure[data-reveal]");
+    await expect(quote).toHaveAttribute("data-reveal-state", "hidden");
+    await quote.scrollIntoViewIfNeeded();
+    await expect(quote).toHaveAttribute("data-reveal-state", "shown");
+    await expect(quote).toHaveCSS("opacity", "1");
+  });
+});

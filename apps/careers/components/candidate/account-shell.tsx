@@ -42,7 +42,7 @@ export function AccountShell({ title, text, crumb, children }: { title: string; 
                 const current = pathname.startsWith(href);
                 return (
                   <li key={href} className="shrink-0">
-                    <Link href={href} aria-current={current ? "page" : undefined} className={cn("flex min-h-11 items-center gap-3 whitespace-nowrap rounded-lg px-3 text-sm", current ? "bg-ice font-semibold" : "hover:bg-ice-soft")}>
+                    <Link href={href} aria-current={current ? "page" : undefined} className={cn("nudge flex min-h-11 items-center gap-3 whitespace-nowrap rounded-lg px-3 text-sm transition-colors duration-300", current ? "bg-ice font-semibold" : "hover:bg-ice-soft")}>
                       <Icon aria-hidden="true" className="size-4.5" />
                       {label}
                       {icon === "applications" && <span className="ml-auto rounded-full bg-ice px-2 text-xs">{active}</span>}
@@ -53,7 +53,7 @@ export function AccountShell({ title, text, crumb, children }: { title: string; 
             </ul>
           </nav>
         </div>
-        <div className="min-w-0">
+        <div className="stagger min-w-0">
           <p className="mb-4 text-xs text-muted">Demonstration account with fictional data. Changes last until you reload.</p>
           {children}
         </div>

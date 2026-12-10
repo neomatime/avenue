@@ -52,14 +52,14 @@ export function PageHero({ title, eyebrow, text, image, crumbs, variant = "fade"
     <section className={cn("relative isolate overflow-hidden", diagonal ? "bg-canvas" : "bg-ice-soft", className)}>
       <div
         className={cn(
-          "relative h-44 sm:h-60 lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[60%]",
+          "hero-image relative h-44 overflow-hidden sm:h-60 lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[60%]",
           diagonal ? "lg:[clip-path:polygon(18%_0,100%_0,100%_100%,0_100%)]" : "lg:[mask-image:linear-gradient(to_right,transparent,black_30%)]",
         )}
       >
         <Image src={image} alt="" fill priority sizes="(min-width: 1024px) 60vw, 100vw" className="object-cover" />
       </div>
       <div className="container-page relative py-8 lg:flex lg:min-h-80 lg:flex-col lg:justify-center">
-        <div className="lg:max-w-[40%]">
+        <div className="hero-copy lg:max-w-[40%]">
           {crumbs && <Breadcrumbs items={crumbs} />}
           {eyebrow && <p className="eyebrow mb-2">{eyebrow}</p>}
           <h1 className="text-4xl font-extralight sm:text-5xl">{title}</h1>

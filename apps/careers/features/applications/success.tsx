@@ -31,10 +31,10 @@ export function Success({ opportunity, reference }: { opportunity: Opportunity; 
           <Image src="/images/hero-success.webp" alt="" fill priority sizes="33vw" className="object-cover" />
         </div>
         <div className="container-page relative flex flex-col gap-5 py-10 sm:flex-row sm:items-center">
-          <span className="flex size-18 shrink-0 items-center justify-center rounded-full bg-ice text-blue">
+          <span className="step-enter flex size-18 shrink-0 items-center justify-center rounded-full bg-ice text-blue">
             <Check aria-hidden="true" className="size-9" />
           </span>
-          <div className="max-w-2xl">
+          <div className="hero-copy max-w-2xl">
             <h1 tabIndex={-1} className="text-4xl font-extralight sm:text-5xl">
               Your next chapter is one step closer.
             </h1>
@@ -77,7 +77,7 @@ export function Success({ opportunity, reference }: { opportunity: Opportunity; 
             <ul className="mt-3 space-y-2">
               {more.map((o) => (
                 <li key={o.slug}>
-                  <Link href={`/opportunities/${o.slug}`} className="flex items-center gap-3 rounded-md border border-line p-3 hover:border-line-strong">
+                  <Link href={`/opportunities/${o.slug}`} className="lift flex items-center gap-3 rounded-md border border-line p-3">
                     <Briefcase aria-hidden="true" className="size-4 shrink-0" />
                     <span className="flex-1 text-sm">
                       <span className="block font-semibold">{o.title}</span>

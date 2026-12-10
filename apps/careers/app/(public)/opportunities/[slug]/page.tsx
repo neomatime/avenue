@@ -38,7 +38,7 @@ const process = [
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="grid gap-3 border-b border-line py-6 last:border-0 md:grid-cols-[14rem_minmax(0,1fr)]">
+    <section data-reveal="up" className="grid gap-3 border-b border-line py-6 last:border-0 md:grid-cols-[14rem_minmax(0,1fr)]">
       <h2 className="text-2xl">{title}</h2>
       <div className="text-sm">{children}</div>
     </section>
@@ -105,7 +105,7 @@ export default async function Page({ params }: Props) {
           <Section title="Benefits & Why Join HIMARK.">
             <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
               {benefits.map(({ title, text, icon: Icon }) => (
-                <li key={title}>
+                <li key={title} className="chip-row">
                   <Icon aria-hidden="true" className="mb-2 size-5 text-blue" />
                   <h3 className="text-sm font-semibold">{title}</h3>
                   <p className="text-xs text-muted">{text}</p>
@@ -161,13 +161,13 @@ export default async function Page({ params }: Props) {
       {related.length > 0 && (
         <section className="border-t border-line">
           <div className="container-page grid gap-6 py-8 xl:grid-cols-[19rem_minmax(0,1fr)]">
-            <div>
+            <div data-reveal="left">
               <p className="eyebrow">Related opportunities</p>
               <h2 className="mt-1 text-3xl">Explore similar roles at HIMARK.</h2>
             </div>
             <ul className="grid gap-4 md:grid-cols-3">
               {related.map((r) => (
-                <li key={r.slug}>
+                <li key={r.slug} data-reveal="scale">
                   <OpportunityCard opportunity={r} layout="tile" />
                 </li>
               ))}

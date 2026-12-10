@@ -15,10 +15,10 @@ export default function Page() {
       <PageHero eyebrow="Opportunities" title="Featured Opportunities" text="Curated roles that are shaping our business, our clients and the industries we serve." image="/images/hero-featured.webp" />
       <Explorer items={featuredOpportunities()} layout="featured" heading="Featured Roles" noun="opportunities" searchLabel="Search opportunities by title, keyword or skill" barFacets={["category", "location", "type"]} defaultSort="relevance" />
       <section className="grid bg-white md:grid-cols-2">
-        <div className="relative min-h-48">
-          <Image src="/images/building-life-band.webp" alt="" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
+        <div data-reveal="left" className="relative min-h-48 overflow-hidden">
+          <Image src="/images/building-life-band.webp" alt="" fill sizes="(min-width: 768px) 50vw, 100vw" className="drift object-cover" />
         </div>
-        <div className="px-6 py-8 sm:px-12">
+        <div data-reveal="right" className="px-6 py-8 sm:px-12">
           <p className="eyebrow">Life at HIMARK</p>
           <h2 className="mt-2 text-3xl">Build what’s next at HIMARK.</h2>
           <p className="mt-2 max-w-md text-sm text-muted">Be part of a team that solves real industry challenges, creates lasting impact and grows people, businesses and communities.</p>
@@ -28,7 +28,7 @@ export default function Page() {
         </div>
       </section>
       <section className="bg-navy text-white">
-        <div className="container-page flex flex-wrap items-center justify-between gap-4 py-8">
+        <div data-reveal="up" className="container-page flex flex-wrap items-center justify-between gap-4 py-8">
           <div>
             <h2 className="text-3xl">Don’t miss the right opportunity.</h2>
             <p className="text-sm text-white/80">Get updates on new roles that match your interests.</p>

@@ -1,7 +1,7 @@
 "use client";
 
 import { Overlay, buttonClass, cn } from "@avenue/ui";
-import { ArrowRight, Bell, Bookmark, Briefcase, ChevronDown, ChevronUp, CircleHelp, Clock, MapPin, Menu, Star } from "lucide-react";
+import { ArrowRight, Bell, Bookmark, Briefcase, ChevronDown, CircleHelp, Clock, MapPin, Menu, Star } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -26,18 +26,18 @@ const byLocation = [
   { label: "Other Locations", href: "/opportunities?location=Other" },
 ];
 
-const menuLink = "flex min-h-8 items-center justify-between gap-3 rounded-sm text-sm hover:text-blue";
+const menuLink = "nudge flex min-h-8 items-center justify-between gap-3 rounded-sm text-sm transition-colors duration-300 hover:text-blue";
 
 function MegaMenu({ onNavigate }: { onNavigate: () => void }) {
   const heading = "eyebrow mb-4";
   return (
     <div
       id="explore-menu"
-      className="absolute inset-x-0 top-full animate-fade"
+      className="absolute inset-x-0 top-full animate-menu"
       onClick={(event) => (event.target as HTMLElement).closest("a") && onNavigate()}
     >
       <div className="container-page">
-        <div className="grid grid-cols-[1.1fr_1.1fr_1fr_1.2fr] gap-8 rounded-b-lg border border-line bg-white p-7 shadow-raised">
+        <div className="stagger grid grid-cols-[1.1fr_1.1fr_1fr_1.2fr] gap-8 rounded-b-lg border border-line bg-white p-7 shadow-raised">
           <div>
             <p className={heading}>Browse opportunities</p>
             <ul className="space-y-2">
@@ -83,7 +83,7 @@ function MegaMenu({ onNavigate }: { onNavigate: () => void }) {
               ))}
             </ul>
           </div>
-          <div className="relative overflow-hidden rounded-lg bg-navy p-5 text-white">
+          <div className="zoom relative overflow-hidden rounded-lg bg-navy p-5 text-white">
             <Image src="/images/panel-dark.webp" alt="" fill sizes="280px" className="object-cover" />
             <div className="relative flex h-full flex-col items-start justify-between gap-6">
               <div>
@@ -119,10 +119,10 @@ function UserMenu() {
         <ChevronDown aria-hidden="true" className="size-4" />
       </button>
       {open && (
-        <ul id="user-menu" className="absolute right-0 top-full z-10 mt-2 w-56 animate-fade rounded-lg border border-line bg-white py-2 shadow-raised">
+        <ul id="user-menu" className="absolute right-0 top-full z-10 mt-2 w-56 animate-menu rounded-lg border border-line bg-white py-2 shadow-raised">
           {accountLinks.map(({ label, href }) => (
             <li key={href}>
-              <Link href={href} onClick={() => setOpen(false)} className="block px-4 py-2 text-sm hover:bg-ice-soft">
+              <Link href={href} onClick={() => setOpen(false)} className="block px-4 py-2 text-sm transition-colors duration-300 hover:bg-ice-soft">
                 {label}
               </Link>
             </li>
@@ -134,7 +134,7 @@ function UserMenu() {
                 setSignedIn(false);
                 setOpen(false);
               }}
-              className="block px-4 py-2 text-sm hover:bg-ice-soft"
+              className="block px-4 py-2 text-sm transition-colors duration-300 hover:bg-ice-soft"
             >
               Sign out
             </Link>
@@ -253,7 +253,7 @@ export function Header({ focused = false }: { focused?: boolean }) {
   }, [open]);
 
   const navLink = (active: boolean) =>
-    cn("flex h-full items-center gap-1.5 border-b-2 text-sm font-medium hover:text-blue", active ? "border-blue text-blue" : "border-transparent");
+    cn("flex h-full items-center gap-1.5 border-b-2 text-sm font-medium transition-colors duration-300 hover:text-blue", active ? "border-blue text-blue" : "border-transparent hover:border-blue/40");
 
   return (
     <header ref={ref} className="sticky top-0 z-40 border-b border-line bg-white">
@@ -268,7 +268,7 @@ export function Header({ focused = false }: { focused?: boolean }) {
             <nav aria-label="Main" className="hidden h-full items-center gap-5 lg:flex xl:gap-10">
               <button ref={trigger} type="button" aria-expanded={open} aria-controls="explore-menu" onClick={() => setOpenAt(open ? null : pathname)} className={navLink(open)}>
                 Explore Opportunities
-                {open ? <ChevronUp aria-hidden="true" className="size-4" /> : <ChevronDown aria-hidden="true" className="size-4" />}
+                <ChevronDown aria-hidden="true" className={cn("size-4 transition-transform duration-500 ease-glide", open && "rotate-180")} />
               </button>
               {tenant.navigation.map((item) => (
                 <Link key={item.href} href={item.href} aria-current={pathname.startsWith(item.href) ? "page" : undefined} className={navLink(pathname.startsWith(item.href))}>

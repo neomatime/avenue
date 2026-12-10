@@ -6,7 +6,18 @@
   from `apps/careers/lib/configuration/tenant.ts`.
 - Primitives (buttons, form fields, feedback, overlays, pagination, tabs) are in `packages/ui`.
 - Font: Figtree, chosen by eye. No font file was supplied.
-- Layouts adapt from 320px to 1440px. Motion is limited and respects reduced-motion settings.
+- Layouts adapt from 320px to 1440px.
+- Dropdowns use the app's own list (`packages/ui/src/select.tsx`), never the browser's. There are no
+  date fields yet; add a matching calendar when one is needed.
+
+## Motion
+
+- Modelled on SIGNAL: soft 0.6–1.1s ease-outs, scroll reveals, a fade-and-rise between pages,
+  photographs that drift with the scroll, and lift, zoom and arrow effects on hover.
+- CSS in `app/motion.css`, with two small helpers in `components/motion`. No animation library.
+- Add `data-reveal="up|left|right|scale"` to reveal a block on scroll. Content on screen at load
+  is never hidden. Reduced-motion settings turn the movement off.
+- Image drift needs scroll-driven animations; other browsers show a still photograph.
 
 ## Brand assets
 
@@ -42,5 +53,6 @@
 ## Not yet verified
 
 - No manual screen-reader testing (automated axe checks only).
-- No performance or Core Web Vitals measurement.
+- No field performance data, and the live deployment was not measured. Local lab figures come
+  from `node apps/careers/scripts/measure-performance.mjs`.
 - Browser tests run in Microsoft Edge only.
