@@ -79,5 +79,6 @@ export type Meeting = {
   minutes: number;
   service: "Microsoft Teams" | "Google Meet" | "Zoom";
   status: MeetingStatus;
-  note?: string;
+  /** The candidate's suggested new slot. */
+  proposed?: { date: string; time: string; note: string };
 };

@@ -8,7 +8,7 @@
 - Font: Figtree, chosen by eye. No font file was supplied.
 - Layouts adapt from 320px to 1440px.
 - Dropdowns use the app's own list (`packages/ui/src/select.tsx`), never the browser's. Month
-  and year fields use the matching `MonthPicker`.
+  and year fields use the matching `MonthPicker`; interview times use `DateTimePicker`.
 
 ## Motion
 

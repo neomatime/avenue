@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { candidate, savedSeed, seedApplications, seedCareer, seedDocuments } from "../../lib/mock-data/candidate";
 import { opportunities } from "../../lib/mock-data/opportunities";
 import { activeApplications, completion, duration } from "../../lib/profile";
+import { rescheduleSchema, timeSlots } from "../../lib/validation/meeting";
 import { jobSchema, linkedinSchema, toWebUrl, websiteSchema } from "../../lib/validation/profile";
 
 describe("demonstration persona", () => {
@@ -54,5 +55,23 @@ describe("profile validation", () => {
 
   it("counts months inclusively", () => {
     expect(duration("2021-12", "2024-02", "2026-12-10")).toBe("2 yrs 3 mos");
+  });
+});
+
+describe("requesting another interview time", () => {
+  const schema = rescheduleSchema({ date: "2026-12-15", time: "10:00" }, "2026-12-10");
+  const ok = (date: string, time = "10:00") => schema.safeParse({ date, time, note: "" }).success;
+
+  it("accepts only a different slot on a working day within 60 days", () => {
+    expect(ok("2026-12-18")).toBe(true);
+    expect(ok("2026-12-15", "10:30")).toBe(true);
+    for (const date of ["2026-12-10", "2026-12-12", "2026-12-16", "2027-03-01"]) expect(ok(date)).toBe(false);
+    expect(ok("2026-12-15")).toBe(false);
+  });
+
+  it("offers only times that finish by 17:00", () => {
+    expect(timeSlots(60).at(-1)).toBe("16:00");
+    expect(timeSlots(45).at(-1)).toBe("16:00");
+    expect(timeSlots(30)[0]).toBe("08:00");
   });
 });

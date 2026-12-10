@@ -41,13 +41,14 @@ type FormDialogProps<T extends FieldValues> = {
   schema: z.ZodType<T, T>;
   values: T;
   done: string;
+  submit?: string;
   onSave: (values: T) => void;
   onClose: () => void;
   children: (form: UseFormReturn<T>) => ReactNode;
 };
 
 /** An edit dialog. Mount it only while editing so it always starts from the current values. */
-export function FormDialog<T extends FieldValues>({ title, description, schema, values, done, onSave, onClose, children }: FormDialogProps<T>) {
+export function FormDialog<T extends FieldValues>({ title, description, schema, values, done, submit = "Save", onSave, onClose, children }: FormDialogProps<T>) {
   const notify = useNotify();
   const form = useForm<T, unknown, T>({ resolver: zodResolver(schema), defaultValues: values as DefaultValues<T> });
   const { isSubmitting } = form.formState;
@@ -71,7 +72,7 @@ export function FormDialog<T extends FieldValues>({ title, description, schema, 
             Cancel
           </button>
           <button type="submit" disabled={isSubmitting} className={buttonClass()}>
-            {isSubmitting ? <Spinner label="Saving" /> : "Save"}
+            {isSubmitting ? <Spinner label="Saving" /> : submit}
           </button>
         </div>
       </form>

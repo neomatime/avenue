@@ -1,18 +1,18 @@
 "use client";
 
-import { Alert, EmptyState, Overlay, Textarea, buttonClass, cn } from "@avenue/ui";
+import { Alert, DateTimePicker, EmptyState, Overlay, Textarea, buttonClass, cn } from "@avenue/ui";
 import { CalendarDays, Clock, Video } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
-import { z } from "zod";
+import { Controller } from "react-hook-form";
 import { FormDialog, NotifyProvider, useNotify } from "@/features/candidate-profile/ui";
 import { useDemo } from "@/features/demo-state";
 import { DEMO_TODAY, opportunities } from "@/lib/mock-data/opportunities";
 import type { Meeting, MeetingStatus } from "@/lib/mock-data/types";
 import { visibleMeetings } from "@/lib/profile";
+import { bookingWindow, isNonWorkingDay, rescheduleSchema, timeSlots } from "@/lib/validation/meeting";
 
 const day = new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
-const rescheduleSchema = z.object({ note: z.string().trim().min(1, "Suggest days or times that suit you.").max(500, "Keep this under 500 characters.") });
 
 const badges: Record<MeetingStatus, [string, string]> = {
   invited: ["Needs your reply", "bg-ice text-blue"],
@@ -59,7 +59,11 @@ function List() {
             <Video aria-hidden="true" className="size-4" /> {meeting.service}
           </li>
         </ul>
-        {meeting.note && !over && <p className="mt-3 rounded-md bg-ice-soft px-3 py-2 text-sm">You asked for another time: {meeting.note}</p>}
+        {meeting.proposed && !over && (
+          <p className="mt-3 rounded-md bg-ice-soft px-3 py-2 text-sm">
+            You suggested <strong className="font-semibold">{day.format(new Date(meeting.proposed.date))} at {meeting.proposed.time}</strong>.{meeting.proposed.note && ` “${meeting.proposed.note}”`}
+          </p>
+        )}
         {!over && (
           <div className="mt-4 flex flex-wrap gap-3">
             {meeting.status === "invited" && (
@@ -127,13 +131,50 @@ function List() {
         <FormDialog
           title="Request another time"
           description="The hiring team would receive your suggestion and send a new invitation."
-          schema={rescheduleSchema}
-          values={{ note: "" }}
+          schema={rescheduleSchema(moving, DEMO_TODAY)}
+          values={{ date: "", time: "", note: "" }}
           done="Request noted."
-          onSave={({ note }) => update(moving.id, { status: "new-time-requested", note })}
+          submit="Request this time"
+          onSave={(proposed) => update(moving.id, { status: "new-time-requested", proposed })}
           onClose={() => setMoving(null)}
         >
-          {({ register, formState: { errors } }) => <Textarea {...register("note")} label="When would suit you?" required rows={4} error={errors.note?.message} />}
+          {({ register, control, formState: { errors } }) => (
+            <>
+              <p className="rounded-md bg-ice-soft px-3 py-2 text-sm">
+                Currently {day.format(new Date(moving.date))} at {moving.time} · {moving.minutes} minutes
+              </p>
+              <Controller
+                control={control}
+                name="date"
+                render={({ field: date }) => (
+                  <Controller
+                    control={control}
+                    name="time"
+                    render={({ field: time }) => (
+                      <DateTimePicker
+                        id="new-slot"
+                        label="New date and time (SAST)"
+                        required
+                        date={date.value}
+                        time={time.value}
+                        onChange={(nextDate, nextTime) => {
+                          date.onChange(nextDate);
+                          time.onChange(nextTime);
+                        }}
+                        {...bookingWindow(DEMO_TODAY)}
+                        isUnavailable={isNonWorkingDay}
+                        times={timeSlots(moving.minutes)}
+                        isTimeUnavailable={(day, slot) => day === moving.date && slot === moving.time}
+                        error={errors.date && errors.time ? "Choose a date and time." : (errors.date?.message ?? errors.time?.message)}
+                      />
+                    )}
+                  />
+                )}
+              />
+              <p className="text-xs text-muted">Working days in the next 60 days. Weekends and public holidays are unavailable.</p>
+              <Textarea {...register("note")} label="Anything the hiring team should know?" optional rows={3} error={errors.note?.message} />
+            </>
+          )}
         </FormDialog>
       )}
     </div>

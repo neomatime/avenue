@@ -223,14 +223,76 @@ test("candidate can reply to an interview invitation and join", async ({ page })
   await dialog(page).getByRole("button", { name: "Close" }).first().click();
 
   await panel.getByRole("button", { name: "Request another time" }).click();
-  await dialog(page).getByRole("button", { name: "Save" }).click();
-  await expect(dialog(page).getByText("Suggest days or times that suit you.")).toBeVisible();
-  await dialog(page).getByLabel("When would suit you?").fill("Friday morning");
-  await save(page);
+  const send = dialog(page).getByRole("button", { name: "Request this time" });
+  await send.click();
+  await expect(dialog(page).getByText("Choose a date and time.")).toBeVisible();
+
+  // Opens on the first working day; past days, weekends and holidays cannot be chosen.
+  const trigger = dialog(page).getByRole("button", { name: /^New date and time/ });
+  await trigger.click();
+  const calendar = page.getByRole("grid", { name: "December 2026" });
+  const day = (n: number) => calendar.getByRole("button", { name: new RegExp(`\\b${n} December 2026`) });
+  await expect(day(11)).toBeFocused();
+  for (const n of [10, 12, 16]) await expect(day(n)).toHaveAttribute("aria-disabled", "true");
+  await day(16).click({ force: true });
+  await expect(page.getByText("Choose a date first.")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Previous month" })).toBeDisabled();
+
+  // Keyboard: Fri 11 → week down → one day left = Thu 17, then focus moves to the times.
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("ArrowLeft");
+  await page.keyboard.press("Enter");
+  const times = page.getByRole("group", { name: "Time" });
+  await expect(times.getByRole("button", { name: "08:00" })).toBeFocused();
+
+  await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished)));
+  const open = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
+  expect(open.violations.map((v) => `${v.id} ${v.nodes[0]?.target}`)).toEqual([]);
+
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("Enter");
+  await expect(trigger).toHaveAccessibleName(/17 December 2026 at 08:30$/);
+  await expect(trigger).toBeFocused();
+
+  // Month paging and Escape leave the dialog and the choice in place.
+  await trigger.click();
+  await page.keyboard.press("PageDown");
+  await expect(page.getByRole("grid", { name: "January 2027" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(dialog(page)).toHaveCount(1);
+  await expect(trigger).toHaveAccessibleName(/17 December 2026 at 08:30$/);
+
+  // The current slot is not offered; another day keeps the chosen time.
+  await trigger.click();
+  await day(15).click();
+  await expect(times.getByRole("button", { name: "10:00" })).toBeDisabled();
+  await expect(times.getByRole("button", { name: "08:30" })).toHaveAttribute("aria-pressed", "true");
+  await day(18).click();
+  await times.getByRole("button", { name: "11:30" }).click();
+
+  await send.click();
+  await expect(dialog(page)).toHaveCount(0);
   await expect(panel).toContainText("New time requested");
+  await expect(panel).toContainText(/18 December 2026 at 11:30/);
   await expect(panel.getByRole("button", { name: "Join meeting" })).toHaveCount(0);
 
   await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished)));
   const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
   expect(violations.map((v) => `${v.id} ${v.nodes[0]?.target}`)).toEqual([]);
+});
+
+test("date and time picker fits a small phone", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto("/account/meetings");
+  await page.getByRole("button", { name: "Request another time" }).first().click();
+  await dialog(page).first().getByRole("button", { name: /^New date and time/ }).click();
+  const popup = page.getByRole("dialog", { name: /Choose new date and time/ });
+  await popup.getByRole("button", { name: /\b11 December 2026/ }).click();
+  const box = (await popup.boundingBox())!;
+  expect(box.x).toBeGreaterThanOrEqual(0);
+  expect(box.x + box.width).toBeLessThanOrEqual(320);
+  expect(box.y).toBeGreaterThanOrEqual(0);
+  expect(box.y + box.height).toBeLessThanOrEqual(640);
+  await popup.getByRole("button", { name: "16:00" }).click();
+  await expect(page.getByRole("button", { name: /11 December 2026 at 16:00/ })).toBeVisible();
 });
