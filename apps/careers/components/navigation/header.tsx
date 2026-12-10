@@ -10,7 +10,7 @@ import { Logo } from "@/components/layout/logo";
 import { useDemo } from "@/features/demo-state";
 import { tenant } from "@/lib/configuration/tenant";
 import { categories } from "@/lib/mock-data/categories";
-import { accountLinks } from "./account-links";
+import { UserMenu, userLinks } from "./user-menu";
 
 const browse = [
   { label: "All Opportunities", href: "/opportunities", icon: Briefcase },
@@ -101,50 +101,6 @@ function MegaMenu({ onNavigate }: { onNavigate: () => void }) {
   );
 }
 
-function UserMenu() {
-  const { profile, setSignedIn } = useDemo();
-  const [open, setOpen] = useState(false);
-  return (
-    <div className="relative flex items-center gap-3" onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setOpen(false)} onKeyDown={(e) => e.key === "Escape" && setOpen(false)}>
-      <Link href="/account/notifications" className="relative inline-flex size-11 items-center justify-center rounded-md hover:bg-ice-soft">
-        <Bell aria-hidden="true" className="size-5" />
-        <span className="absolute right-2.5 top-2.5 size-2 rounded-full bg-blue" />
-        <span className="sr-only">Notifications, 1 unread</span>
-      </Link>
-      <button type="button" aria-expanded={open} aria-controls="user-menu" onClick={() => setOpen(!open)} className="flex min-h-11 items-center gap-2 rounded-md border-l border-line pl-3 text-sm font-medium">
-        <Image src={profile.avatar} alt="" width={32} height={32} className="rounded-full" />
-        <span className="max-xl:sr-only">
-          {profile.firstName} {profile.lastName}
-        </span>
-        <ChevronDown aria-hidden="true" className="size-4" />
-      </button>
-      {open && (
-        <ul id="user-menu" className="absolute right-0 top-full z-10 mt-2 w-56 animate-menu rounded-lg border border-line bg-white py-2 shadow-raised">
-          {accountLinks.map(({ label, href }) => (
-            <li key={href}>
-              <Link href={href} onClick={() => setOpen(false)} className="block px-4 py-2 text-sm transition-colors duration-300 hover:bg-ice-soft">
-                {label}
-              </Link>
-            </li>
-          ))}
-          <li className="mt-2 border-t border-line pt-2">
-            <Link
-              href="/"
-              onClick={() => {
-                setSignedIn(false);
-                setOpen(false);
-              }}
-              className="block px-4 py-2 text-sm transition-colors duration-300 hover:bg-ice-soft"
-            >
-              Sign out
-            </Link>
-          </li>
-        </ul>
-      )}
-    </div>
-  );
-}
-
 function MobileMenu({ signedIn }: { signedIn: boolean }) {
   const [open, setOpen] = useState(false);
   const link = "flex min-h-11 items-center text-base";
@@ -205,7 +161,7 @@ function MobileMenu({ signedIn }: { signedIn: boolean }) {
             </Link>
           ))}
           {signedIn ? (
-            accountLinks.map((item) => (
+            userLinks.map((item) => (
               <Link key={item.href} className={link} href={item.href}>
                 {item.label}
               </Link>
@@ -277,20 +233,30 @@ export function Header({ focused = false }: { focused?: boolean }) {
               ))}
             </nav>
             <div className="flex items-center gap-2">
-              <div className="hidden h-16 items-center gap-4 lg:flex">
-                {showUser ? (
+              {showUser ? (
+                <>
+                  <Link href="/account/notifications" className="relative inline-flex size-11 items-center justify-center rounded-md transition-colors duration-300 hover:bg-ice-soft max-sm:hidden">
+                    <Bell aria-hidden="true" className="size-5" />
+                    <span aria-hidden="true" className="absolute right-2.5 top-2.5 size-2 rounded-full bg-blue" />
+                    <span className="sr-only">Notifications, 1 unread</span>
+                  </Link>
+                  <span aria-hidden="true" className="mx-1 hidden h-6 border-l border-line xl:block" />
+                  <Link href="/opportunities" className={buttonClass({ size: "sm", className: "max-xl:hidden" })}>
+                    Find Opportunities <ArrowRight aria-hidden="true" className="size-4" />
+                  </Link>
+                  <span aria-hidden="true" className="mx-1 hidden h-6 border-l border-line sm:block" />
                   <UserMenu />
-                ) : (
-                  <>
-                    <Link href="/sign-in" className={navLink(pathname === "/sign-in")}>
-                      Sign In
-                    </Link>
-                    <Link href="/opportunities" className={buttonClass({ size: "sm", className: "max-xl:hidden" })}>
-                      Find Opportunities <ArrowRight aria-hidden="true" className="size-4" />
-                    </Link>
-                  </>
-                )}
-              </div>
+                </>
+              ) : (
+                <div className="hidden h-16 items-center gap-4 lg:flex">
+                  <Link href="/sign-in" className={navLink(pathname === "/sign-in")}>
+                    Sign In
+                  </Link>
+                  <Link href="/opportunities" className={buttonClass({ size: "sm", className: "max-xl:hidden" })}>
+                    Find Opportunities <ArrowRight aria-hidden="true" className="size-4" />
+                  </Link>
+                </div>
+              )}
               <MobileMenu signedIn={showUser} />
             </div>
           </>

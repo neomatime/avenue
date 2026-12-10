@@ -7,8 +7,8 @@
 - Primitives (buttons, form fields, feedback, overlays, pagination, tabs) are in `packages/ui`.
 - Font: Figtree, chosen by eye. No font file was supplied.
 - Layouts adapt from 320px to 1440px.
-- Dropdowns use the app's own list (`packages/ui/src/select.tsx`), never the browser's. There are no
-  date fields yet; add a matching calendar when one is needed.
+- Dropdowns use the app's own list (`packages/ui/src/select.tsx`), never the browser's. Month
+  and year fields use the matching `MonthPicker`.
 
 ## Motion
 
@@ -18,6 +18,15 @@
 - Add `data-reveal="up|left|right|scale"` to reveal a block on scroll. Content on screen at load
   is never hidden. Reduced-motion settings turn the movement off.
 - Image drift needs scroll-driven animations; other browsers show a still photograph.
+
+## Candidate profile
+
+- Built from the profile design supplied in December 2026, with the fictional candidate Thabo Mokoena
+  from `lib/mock-data/candidate.ts` (the only source of persona data).
+- Differences from that design: it shows "Added" rather than "Connected" for LinkedIn (nothing is
+  connected); certifications are marked optional and are not in the strength score; the header card
+  spans the full content width; a demonstration notice sits above it.
+- Month fields use `MonthPicker` from `packages/ui`.
 
 ## Brand assets
 

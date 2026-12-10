@@ -4,12 +4,13 @@ import { ArrowRight, Bookmark, FileText, Folder } from "lucide-react";
 import Link from "next/link";
 import { ApplicationRows } from "@/features/applications/application-list";
 import { useDemo, useSaved } from "@/features/demo-state";
+import { activeApplications } from "@/lib/profile";
 
 export function Overview() {
   const { profile, applications, documents } = useDemo();
   const { saved } = useSaved();
   const summaries = [
-    { label: "My Applications", value: applications.filter((a) => !a.withdrawn).length, href: "/account/applications", icon: FileText },
+    { label: "Active applications", value: activeApplications(applications).length, href: "/account/applications", icon: FileText },
     { label: "Saved Opportunities", value: Object.keys(saved).length, href: "/account/saved-opportunities", icon: Bookmark },
     { label: "My Documents", value: documents.length, href: "/account/documents", icon: Folder },
   ];

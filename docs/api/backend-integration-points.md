@@ -12,7 +12,8 @@ This phase is frontend only. Each item below is simulated in the browser.
 | Application submission | `demoSubmitApplication` (reference made in the browser) | Server validation, duplicate prevention, server-issued reference |
 | Application status, history, withdrawal | Seed data in memory | Status read model fed by the authorised hiring source; withdrawal |
 | CV and document upload | `demoUpload` (keeps file name and size only) | Private storage, type and size checks, malware scan, signed access |
-| Candidate profile | `demoSaveProfile` | Profile read and update |
+| Career profile (history, skills, certifications, links, preferences) | `demoSaveProfile`, held in memory | Tenant-scoped, private profile records with create, update and delete; server-side validation |
+| Profile photo | Local preview in the browser tab | Private image storage with type and size checks |
 | Saved opportunities | `localStorage` key `avenue.saved` | Per-account persistence |
 | Notifications and preferences | Seed data in memory | Notification delivery and preference storage |
 | Consent, privacy requests, retention | Checkboxes only | Consent records and POPIA handling (see the security specification) |

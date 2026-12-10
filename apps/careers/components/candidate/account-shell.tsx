@@ -1,22 +1,23 @@
 "use client";
 
 import { cn } from "@avenue/ui";
-import { ArrowRight, Bell, Bookmark, FileText, Folder, House, User } from "lucide-react";
-import Image from "next/image";
+import { ArrowRight, Bell, Bookmark, FileText, Folder, House, ShieldCheck, User } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
+import { Avatar } from "@/components/candidate/avatar";
 import { PageHero } from "@/components/layout/page-hero";
 import { accountLinks } from "@/components/navigation/account-links";
 import { useDemo } from "@/features/demo-state";
+import { activeApplications } from "@/lib/profile";
 
-const icons = { overview: House, applications: FileText, saved: Bookmark, profile: User, documents: Folder, notifications: Bell };
+const icons = { overview: House, applications: FileText, saved: Bookmark, profile: User, documents: Folder, notifications: Bell, privacy: ShieldCheck };
 
 /** Candidate self-service frame. This is not an HR or recruiter dashboard. */
 export function AccountShell({ title, text, crumb, children }: { title: string; text: string; crumb: string; children: ReactNode }) {
   const pathname = usePathname();
   const { profile, applications } = useDemo();
-  const active = applications.filter((a) => !a.withdrawn).length;
+  const active = activeApplications(applications).length;
 
   return (
     <>
@@ -24,7 +25,7 @@ export function AccountShell({ title, text, crumb, children }: { title: string; 
       <div className="container-page grid items-start gap-8 py-6 lg:grid-cols-[16rem_minmax(0,1fr)]">
         <div className="min-w-0 lg:border-r lg:border-line lg:pr-6">
           <div className="mb-5 hidden items-center gap-4 border-b border-line pb-5 lg:flex">
-            <Image src={profile.avatar} alt="" width={72} height={72} className="rounded-full" />
+            <Avatar profile={profile} size={72} />
             <div>
               <p className="font-semibold">
                 {profile.firstName} {profile.lastName}

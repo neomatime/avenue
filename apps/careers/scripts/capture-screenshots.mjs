@@ -33,9 +33,17 @@ const routes = {
   "22-job-details": "/opportunities/financial-analyst",
   "28-account-overview": "/account/overview",
   "29-account-applications": "/account/applications",
-  "30-account-application-details": "/account/applications/AV-TEC-2026-00771",
+  "30-account-application-details": "/account/applications/AV-FIN-2026-00771",
   "31-account-saved": "/account/saved-opportunities",
   "32-account-profile": "/account/profile",
+  "32-account-profile-experience": "/account/profile?view=experience",
+  "32-account-profile-education": "/account/profile?view=education",
+  "32-account-profile-certifications": "/account/profile?view=certifications",
+  "32-account-profile-skills": "/account/profile?view=skills",
+  "32-account-profile-documents": "/account/profile?view=documents",
+  "32-account-profile-links": "/account/profile?view=links",
+  "32-account-profile-preferences": "/account/profile?view=preferences",
+  "35-account-privacy": "/account/privacy",
   "33-account-documents": "/account/documents",
   "34-account-notifications": "/account/notifications",
 };
@@ -82,7 +90,7 @@ for (const [folder, viewport] of [["desktop", { width: 1440, height: 900 }], ["m
   // Application journey with fictional details.
   await page.goto(`${base}/opportunities/financial-analyst/apply`);
   await shoot(page, "23-apply-1-personal", folder);
-  for (const [label, value] of [[/^First name/, "Johannes"], [/^Last name/, "Mokoena"], [/^Email address/, "johannes.mokoena@example.com"], [/^Contact number/, "+27 72 000 0000"], [/^City/, "Johannesburg"]]) {
+  for (const [label, value] of [[/^First name/, "Thabo"], [/^Last name/, "Mokoena"], [/^Email address/, "thabo.mokoena@example.com"], [/^Contact number/, "+27 72 000 0000"], [/^City/, "Johannesburg"]]) {
     await page.getByLabel(label).fill(value);
   }
   await choose(page, /^Country/, "South Africa");
@@ -90,8 +98,8 @@ for (const [folder, viewport] of [["desktop", { width: 1440, height: 900 }], ["m
   await page.getByRole("button", { name: "Continue" }).click();
   await page.getByText("Step 2 of 3").waitFor();
   await shoot(page, "24-apply-2-experience", folder);
-  await page.locator("#cv").setInputFiles({ name: "Johannes_Mokoena_CV.pdf", mimeType: "application/pdf", buffer: Buffer.alloc(120_000, 1) });
-  await page.getByText("Johannes_Mokoena_CV.pdf").waitFor();
+  await page.locator("#cv").setInputFiles({ name: "Thabo_Mokoena_CV.pdf", mimeType: "application/pdf", buffer: Buffer.alloc(120_000, 1) });
+  await page.getByText("Thabo_Mokoena_CV.pdf").waitFor();
   await choose(page, /^Highest qualification/, "Honours degree");
   await choose(page, /^Relevant years/, "3–5 years");
   for (const label of [/financial modelling/, /advanced Excel/, /Power BI/, /authorised to work/]) await choose(page, label, "Yes");

@@ -1,13 +1,14 @@
+import { Skeleton } from "@avenue/ui";
 import type { Metadata } from "next";
-import { AccountShell } from "@/components/candidate/account-shell";
-import { ProfileForm } from "@/features/candidate-profile/profile-form";
+import { Suspense } from "react";
+import { CareerProfile } from "@/features/candidate-profile/career-profile";
 
 export const metadata: Metadata = { title: "My Profile" };
 
 export default function Page() {
   return (
-    <AccountShell title="My Profile" crumb="My Profile" text="Keep your details up to date for your next application.">
-      <ProfileForm />
-    </AccountShell>
+    <Suspense fallback={<Skeleton className="container-page my-6 h-96" />}>
+      <CareerProfile />
+    </Suspense>
   );
 }

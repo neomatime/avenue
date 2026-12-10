@@ -46,3 +46,21 @@ export type Application = {
   withdrawn?: boolean;
   documents: FileMeta[];
 };
+
+/** The reusable candidate profile. Months are "YYYY-MM"; an empty end means "current". */
+export type Job = { id: string; role: string; employer: string; location: string; type: string; start: string; end: string; description: string };
+export type Education = { id: string; qualification: string; institution: string; startYear: string; endYear: string };
+export type Certification = { id: string; name: string; issuer: string; issued: string; expires: string };
+export type SkillGroup = "Technical" | "Professional";
+export type Skill = { id: string; name: string; group: SkillGroup };
+export type CareerPreferences = { interests: string[]; availability: string; employmentType: string; arrangements: string[]; locations: string[] };
+export type Career = {
+  summary: string;
+  yearsExperience: string;
+  jobs: Job[];
+  education: Education[];
+  certifications: Certification[];
+  skills: Skill[];
+  preferences: CareerPreferences;
+};
+export type CandidateDocument = { id: string; name: string; kind: "CV" | "Supporting document"; size: number; addedAt: string };

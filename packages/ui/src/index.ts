@@ -5,3 +5,4 @@ export * from "./select";
 export * from "./feedback";
 export * from "./overlay";
 export * from "./navigation";
+export * from "./month-picker";

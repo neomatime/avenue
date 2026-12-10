@@ -5,4 +5,5 @@ export const accountLinks = [
   { label: "My Profile", href: "/account/profile", icon: "profile" },
   { label: "My Documents", href: "/account/documents", icon: "documents" },
   { label: "Notifications & Settings", href: "/account/notifications", icon: "notifications" },
+  { label: "Privacy & Security", href: "/account/privacy", icon: "privacy" },
 ] as const;

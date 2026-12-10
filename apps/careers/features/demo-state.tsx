@@ -5,9 +5,9 @@
  * Drafts, applications and personal details stay in memory and are lost on reload.
  */
 import { createContext, useContext, useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
-import { candidate, savedSeed, seedApplications, seedDocuments } from "@/lib/mock-data/candidate";
+import { candidate, savedSeed, seedApplications, seedCareer, seedDocuments } from "@/lib/mock-data/candidate";
 import { DEMO_TODAY } from "@/lib/mock-data/opportunities";
-import type { Application } from "@/lib/mock-data/types";
+import type { Application, CandidateDocument, Career } from "@/lib/mock-data/types";
 import type { Experience, Personal } from "@/lib/validation/application";
 
 const KEY = "avenue.saved";
@@ -68,12 +68,13 @@ export function useSaved() {
 }
 
 export type Draft = { personal?: Personal; experience?: Experience };
-export type DemoDocument = (typeof seedDocuments)[number];
+export type DemoDocument = CandidateDocument;
 
 function useDemoStore() {
   const [signedIn, setSignedIn] = useState(false);
   const [verifiedEmail, setVerifiedEmail] = useState<string | null>(null);
   const [profile, setProfile] = useState(candidate);
+  const [career, setCareer] = useState<Career>(seedCareer);
   const [documents, setDocuments] = useState<DemoDocument[]>(seedDocuments);
   const [drafts, setDrafts] = useState<Record<string, Draft>>({});
   const [applications, setApplications] = useState<Application[]>(seedApplications);
@@ -86,6 +87,8 @@ function useDemoStore() {
       setVerifiedEmail,
       profile,
       setProfile,
+      career,
+      setCareer,
       documents,
       setDocuments,
       drafts,
@@ -103,7 +106,7 @@ function useDemoStore() {
         setApplications((all) => all.map((a) => (a.reference === reference ? { ...a, withdrawn: true } : a)));
       },
     }),
-    [signedIn, verifiedEmail, profile, documents, drafts, applications],
+    [signedIn, verifiedEmail, profile, career, documents, drafts, applications],
   );
 }
 
