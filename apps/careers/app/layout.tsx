@@ -2,6 +2,7 @@ import "@fontsource-variable/figtree";
 import type { Metadata, Viewport } from "next";
 import type { CSSProperties, ReactNode } from "react";
 import { ScrollReveal } from "@/components/motion/scroll-reveal";
+import { CookieBanner } from "@/features/consent/consent";
 import { DemoProvider } from "@/features/demo-state";
 import { tenant } from "@/lib/configuration/tenant";
 import "./globals.css";
@@ -25,6 +26,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           Skip to content
         </a>
         <DemoProvider>{children}</DemoProvider>
+        <CookieBanner />
         <ScrollReveal />
       </body>
     </html>

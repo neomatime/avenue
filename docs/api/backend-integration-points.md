@@ -14,6 +14,7 @@ This phase is frontend only. Each item below is simulated in the browser.
 | CV and document upload | `demoUpload` (keeps file name and size only) | Private storage, type and size checks, malware scan, signed access |
 | Career profile (history, skills, certifications, links, preferences) | `demoSaveProfile`, held in memory | Tenant-scoped, private profile records with create, update and delete; server-side validation |
 | Meetings (confirm, request another time, join) | Seed data, held in memory | Invitations and join links created from AVENUE Talent or Teams/Meet/Zoom; candidate replies sent back; join links shown only to the invited candidate |
+| Cookie choice | Local storage on the device | Consent record where legally required; load analytics only after consent |
 | Profile photo | Local preview in the browser tab | Private image storage with type and size checks |
 | Saved opportunities | `localStorage` key `avenue.saved` | Per-account persistence |
 | Notifications and preferences | Seed data in memory | Notification delivery and preference storage |

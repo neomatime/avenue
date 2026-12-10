@@ -45,6 +45,9 @@ const routes = {
   "32-account-profile-preferences": "/account/profile?view=preferences",
   "35-account-privacy": "/account/privacy",
   "36-account-meetings": "/account/meetings",
+  "38-privacy-policy": "/help/privacy-notice",
+  "39-terms-of-use": "/help/terms-of-use",
+  "40-cookie-settings": "/help/cookies",
   "33-account-documents": "/account/documents",
   "34-account-notifications": "/account/notifications",
 };
@@ -76,6 +79,9 @@ await mkdir(path.join(out, "mobile"), { recursive: true });
 
 for (const [folder, viewport] of [["desktop", { width: 1440, height: 900 }], ["mobile", { width: 390, height: 844 }]]) {
   const page = await browser.newPage({ viewport, reducedMotion: "reduce" });
+  await page.goto(base);
+  await shoot(page, "37-cookie-banner", folder);
+  await page.evaluate(() => localStorage.setItem("avenue.cookies", '{"preferences":true,"analytics":false}'));
   for (const [name, route] of Object.entries(routes)) {
     await page.goto(base + route);
     await shoot(page, name, folder);

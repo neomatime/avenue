@@ -1,4 +1,6 @@
-export type Article = { slug: string; topic: string; title: string; faq?: boolean; body: string[] };
+import { cookieSections, privacySections, termsSections, type Section } from "./legal";
+
+export type Article = { slug: string; topic: string; title: string; faq?: boolean; body: string[]; sections?: Section[] };
 
 export const helpTopics = [
   { id: "applying", title: "Applying for a Role", text: "Application process, requirements and next steps" },
@@ -17,9 +19,9 @@ export const articles: Article[] = [
   { slug: "interviews", topic: "status", title: "What happens at the interview stage?", body: ["If you are shortlisted, the hiring team contacts you to arrange conversations. Prepare examples of your work and the results you achieved."] },
   { slug: "onboarding", topic: "working", title: "What does onboarding look like?", body: ["New joiners are introduced to their team, tools and goals during their first weeks, with a named person to help them settle in."] },
   { slug: "learning-and-development", topic: "working", title: "How does HIMARK support learning?", body: ["Development includes structured learning, mentorship and real project exposure across three areas: technical and digital, leadership and management, and professional excellence."] },
-  { slug: "privacy-notice", topic: "account", title: "Privacy notice", body: ["Demonstration placeholder. The approved HIMARK privacy notice has not been supplied and must be reviewed by a qualified privacy adviser before launch.", "It will identify the responsible party, the purpose of processing, recipients, retention and your rights under POPIA."] },
-  { slug: "terms-of-use", topic: "account", title: "Terms of use", body: ["Demonstration placeholder. Approved terms of use have not yet been supplied."] },
-  { slug: "cookies", topic: "account", title: "Cookies and local storage", body: ["This demonstration sets no tracking cookies. It remembers saved opportunities in your browser’s local storage. It does not store your personal details or documents."] },
+  { slug: "privacy-notice", topic: "account", title: "Privacy Policy", body: ["How your personal information is handled when you use AVENUE Careers."], sections: privacySections },
+  { slug: "terms-of-use", topic: "account", title: "Terms of Use", body: ["The rules for using AVENUE Careers."], sections: termsSections },
+  { slug: "cookies", topic: "account", title: "Cookie Settings", body: ["Choose what this site may remember on your device."], sections: cookieSections },
 ];
 
 export const getArticle = (slug: string) => articles.find((a) => a.slug === slug);

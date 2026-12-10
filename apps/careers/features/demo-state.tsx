@@ -9,8 +9,8 @@ import { candidate, savedSeed, seedApplications, seedCareer, seedDocuments, seed
 import { DEMO_TODAY } from "@/lib/mock-data/opportunities";
 import type { Application, CandidateDocument, Career, Meeting } from "@/lib/mock-data/types";
 import type { Experience, Personal } from "@/lib/validation/application";
+import { SAVED_KEY as KEY, readConsent } from "@/lib/consent";
 
-const KEY = "avenue.saved";
 const listeners = new Set<() => void>();
 let cache: { raw: string | null; value: Record<string, string> } = { raw: null, value: savedSeed };
 
@@ -21,6 +21,8 @@ function readSaved() {
   } catch {
     return cache.value;
   }
+  // Preferences refused: the list lives in memory only.
+  if (raw === null && readConsent()?.preferences === false) return cache.value;
   if (raw !== cache.raw) {
     try {
       cache = { raw, value: raw ? (JSON.parse(raw) as Record<string, string>) : savedSeed };
@@ -41,9 +43,10 @@ function subscribe(listener: () => void) {
 }
 
 function writeSaved(next: Record<string, string>) {
-  cache = { raw: JSON.stringify(next), value: next };
+  const keep = readConsent()?.preferences !== false;
+  cache = { raw: keep ? JSON.stringify(next) : null, value: next };
   try {
-    localStorage.setItem(KEY, cache.raw!);
+    if (keep) localStorage.setItem(KEY, cache.raw!);
   } catch {
     // Storage blocked: the choice lasts until reload.
   }

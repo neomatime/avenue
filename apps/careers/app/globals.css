@@ -57,3 +57,8 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Keep focused controls clear of the cookie banner (WCAG 2.4.11). */
+html:has([data-cookie-banner]) {
+  scroll-padding-bottom: 14rem;
+}
