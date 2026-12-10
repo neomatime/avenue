@@ -1,0 +1,30 @@
+/* Official AVENUE design tokens. Colours sampled from the approved Careers references.
+   Primary and secondary can be overridden per tenant via --tenant-* variables. */
+@theme {
+  --color-navy: var(--tenant-primary, #0f2849);
+  --color-navy-deep: #0a1b36;
+  --color-blue: var(--tenant-secondary, #0038c5);
+  --color-ink: #0d1a30;
+  --color-muted: #4a5872;
+  --color-ice: #e3ecfc;
+  --color-ice-soft: #eef3fc;
+  --color-canvas: #f6f8fc;
+  --color-line: #dfe4ee;
+  --color-line-strong: #8d99ae;
+  --color-success: #12733f;
+  --color-success-soft: #e4f5ea;
+  --color-danger: #b3261e;
+  --color-danger-soft: #fcebea;
+
+  --font-sans: "Figtree Variable", "Figtree", ui-sans-serif, system-ui, sans-serif;
+
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.625rem;
+
+  --shadow-soft: 0 1px 2px rgb(13 26 48 / 0.05);
+  --shadow-raised: 0 10px 30px rgb(13 26 48 / 0.12);
+
+  --container-page: 84rem;
+  --ease-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+}

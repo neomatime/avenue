@@ -1,0 +1,109 @@
+// Captures each page of the running app individually into docs/design/screenshots.
+// Usage: start the app on port 3100, then `pnpm screenshots`.
+import { mkdir } from "node:fs/promises";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { chromium } from "@playwright/test";
+
+const out = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../../docs/design/screenshots");
+const base = process.env.BASE_URL ?? "http://localhost:3100";
+
+const routes = {
+  "01-landing": "/",
+  "02-all-opportunities": "/opportunities",
+  "03-featured": "/opportunities/featured",
+  "04-recently-added": "/opportunities/recently-added",
+  "05-saved": "/opportunities/saved",
+  "06-category-business-strategy": "/categories/business-strategy",
+  "07-category-operations": "/categories/operations",
+  "08-category-technology-data": "/categories/technology-data",
+  "09-category-engineering": "/categories/engineering",
+  "10-category-finance": "/categories/finance",
+  "11-category-people-culture": "/categories/people-culture",
+  "12-category-marketing-communications": "/categories/marketing-communications",
+  "13-category-corporate-services": "/categories/corporate-services",
+  "14-life-at-himark": "/life-at-company",
+  "15-career-development": "/career-development",
+  "16-help-centre": "/help",
+  "17-help-article": "/help/how-to-apply",
+  "18-sign-in": "/sign-in",
+  "19-create-account": "/create-account",
+  "20-verify-email": "/verify-email",
+  "21-recover-account": "/recover-account",
+  "22-job-details": "/opportunities/financial-analyst",
+  "28-account-overview": "/account/overview",
+  "29-account-applications": "/account/applications",
+  "30-account-application-details": "/account/applications/AV-TEC-2026-00771",
+  "31-account-saved": "/account/saved-opportunities",
+  "32-account-profile": "/account/profile",
+  "33-account-documents": "/account/documents",
+  "34-account-notifications": "/account/notifications",
+};
+
+const browser = await chromium.launch({ channel: process.env.PW_CHANNEL ?? "msedge" });
+
+async function shoot(page, name, folder = "desktop") {
+  // Let lazy images load before a full-page capture.
+  await page.evaluate(async () => {
+    for (let y = 0; y < document.body.scrollHeight; y += 500) {
+      window.scrollTo(0, y);
+      await new Promise((r) => setTimeout(r, 40));
+    }
+    window.scrollTo(0, 0);
+  });
+  await page.waitForLoadState("networkidle");
+  await page.waitForTimeout(300);
+  await page.screenshot({ path: path.join(out, folder, `${name}.png`), fullPage: true });
+}
+
+await mkdir(path.join(out, "desktop"), { recursive: true });
+await mkdir(path.join(out, "mobile"), { recursive: true });
+
+for (const [folder, viewport] of [["desktop", { width: 1440, height: 900 }], ["mobile", { width: 390, height: 844 }]]) {
+  const page = await browser.newPage({ viewport, reducedMotion: "reduce" });
+  for (const [name, route] of Object.entries(routes)) {
+    await page.goto(base + route);
+    await shoot(page, name, folder);
+  }
+
+  if (folder === "desktop") {
+    await page.goto(base);
+    await page.getByRole("button", { name: "Explore Opportunities" }).click();
+    await page.waitForTimeout(300);
+    await page.screenshot({ path: path.join(out, folder, "00-explore-menu.png") });
+  }
+
+  // Application journey with fictional details.
+  await page.goto(`${base}/opportunities/financial-analyst/apply`);
+  await shoot(page, "23-apply-1-personal", folder);
+  for (const [label, value] of [[/^First name/, "Johannes"], [/^Last name/, "Mokoena"], [/^Email address/, "johannes.mokoena@example.com"], [/^Contact number/, "+27 72 000 0000"], [/^City/, "Johannesburg"]]) {
+    await page.getByLabel(label).fill(value);
+  }
+  await page.getByLabel(/^Country/).selectOption("South Africa");
+  await page.getByLabel(/^Province/).selectOption("Gauteng");
+  await page.getByRole("button", { name: "Continue" }).click();
+  await page.getByText("Step 2 of 3").waitFor();
+  await shoot(page, "24-apply-2-experience", folder);
+  await page.locator("#cv").setInputFiles({ name: "Johannes_Mokoena_CV.pdf", mimeType: "application/pdf", buffer: Buffer.alloc(120_000, 1) });
+  await page.getByText("Johannes_Mokoena_CV.pdf").waitFor();
+  await page.getByLabel(/^Highest qualification/).selectOption("Honours degree");
+  await page.getByLabel(/^Relevant years/).selectOption("3–5 years");
+  for (const label of [/financial modelling/, /advanced Excel/, /Power BI/, /authorised to work/]) await page.getByLabel(label).selectOption("Yes");
+  await page.getByLabel(/notice period/).selectOption("1 month");
+  await page.getByRole("button", { name: "Continue" }).click();
+  await page.getByRole("heading", { name: "Review your application" }).waitFor();
+  await shoot(page, "25-apply-3-review", folder);
+  await page.getByRole("checkbox", { name: /accurate and complete/ }).check();
+  await page.getByRole("button", { name: "Submit Application" }).click();
+  await page.getByLabel("Verification code").fill("123456");
+  await page.getByRole("button", { name: "Verify and submit" }).click();
+  await page.getByRole("heading", { name: "Your next chapter is one step closer." }).waitFor();
+  await shoot(page, "26-apply-4-success", folder);
+  await page.getByRole("link", { name: "Track My Application" }).click();
+  await page.getByRole("heading", { name: "Application progress" }).waitFor();
+  await shoot(page, "27-apply-5-progress", folder);
+  await page.close();
+}
+
+await browser.close();
+console.log(`Screenshots written to ${out}`);
