@@ -64,3 +64,20 @@ export type Career = {
   preferences: CareerPreferences;
 };
 export type CandidateDocument = { id: string; name: string; kind: "CV" | "Supporting document"; size: number; addedAt: string };
+
+export type MeetingStatus = "invited" | "confirmed" | "new-time-requested";
+
+/** An online interview a hiring team has set up. The call itself runs in the named service. */
+export type Meeting = {
+  id: string;
+  applicationReference: string;
+  title: string;
+  host: string;
+  /** YYYY-MM-DD and HH:mm, South African time. */
+  date: string;
+  time: string;
+  minutes: number;
+  service: "Microsoft Teams" | "Google Meet" | "Zoom";
+  status: MeetingStatus;
+  note?: string;
+};

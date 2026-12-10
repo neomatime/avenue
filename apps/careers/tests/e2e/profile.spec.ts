@@ -30,6 +30,7 @@ test("avatar menu replaces Sign In for the demonstration candidate", async ({ pa
   for (const [item, url] of [
     ["My Profile", /account\/profile/],
     ["My Applications", /account\/applications/],
+    ["Meetings", /account\/meetings/],
     ["Saved Opportunities", /account\/saved-opportunities/],
     ["Account Settings", /account\/notifications/],
     ["Privacy & Security", /account\/privacy/],
@@ -174,7 +175,7 @@ test("documents can be added, renamed and removed", async ({ page }) => {
 for (const width of [320, 390, 768, 1024, 1440]) {
   test(`profile has no horizontal overflow at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
-    for (const path of ["/account/profile", ...views.map((v) => `/account/profile?view=${v}`), "/account/privacy"]) {
+    for (const path of ["/account/profile", ...views.map((v) => `/account/profile?view=${v}`), "/account/privacy", "/account/meetings"]) {
       await page.goto(path);
       await expect(page.locator("h1")).toBeVisible();
       expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), `${path} at ${width}px`).toBeLessThanOrEqual(0);
@@ -207,4 +208,29 @@ test("profile views and dialogs pass automated accessibility checks", async ({ p
   await expect(dialog(page)).toHaveCount(0);
   await page.getByRole("button", { name: /Account menu/ }).click();
   await check("account menu");
+});
+
+test("candidate can reply to an interview invitation and join", async ({ page }) => {
+  await page.goto("/account/profile");
+  await page.getByRole("link", { name: "Meetings 1 awaiting your reply" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Meetings" })).toBeVisible();
+  const panel = page.getByRole("listitem").filter({ has: page.getByRole("heading", { name: "Panel interview" }) });
+  await expect(panel).toContainText("Microsoft Teams");
+  await expect(panel.getByRole("button", { name: "Join meeting" })).toHaveCount(0);
+  await panel.getByRole("button", { name: "Confirm" }).click();
+  await panel.getByRole("button", { name: "Join meeting" }).click();
+  await expect(dialog(page)).toContainText("no real meeting to join");
+  await dialog(page).getByRole("button", { name: "Close" }).first().click();
+
+  await panel.getByRole("button", { name: "Request another time" }).click();
+  await dialog(page).getByRole("button", { name: "Save" }).click();
+  await expect(dialog(page).getByText("Suggest days or times that suit you.")).toBeVisible();
+  await dialog(page).getByLabel("When would suit you?").fill("Friday morning");
+  await save(page);
+  await expect(panel).toContainText("New time requested");
+  await expect(panel.getByRole("button", { name: "Join meeting" })).toHaveCount(0);
+
+  await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished)));
+  const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
+  expect(violations.map((v) => `${v.id} ${v.nodes[0]?.target}`)).toEqual([]);
 });

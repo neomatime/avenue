@@ -1,5 +1,5 @@
 import type { candidate } from "./mock-data/candidate";
-import { statusSteps, type Application, type CandidateDocument, type Career } from "./mock-data/types";
+import { statusSteps, type Application, type CandidateDocument, type Career, type Meeting } from "./mock-data/types";
 
 export const profileViews = [
   { id: "overview", label: "Overview" },
@@ -14,6 +14,11 @@ export const profileViews = [
 export type ProfileView = (typeof profileViews)[number]["id"];
 
 export const activeApplications = (applications: Application[]) => applications.filter((a) => !a.withdrawn && a.step < statusSteps.length - 1);
+
+/** Meetings for applications that have not been withdrawn. */
+export const visibleMeetings = (meetings: Meeting[], applications: Application[]) => meetings.filter((m) => applications.some((a) => a.reference === m.applicationReference && !a.withdrawn));
+
+export const awaitingReply = (meetings: Meeting[], applications: Application[], today: string) => visibleMeetings(meetings, applications).filter((m) => m.status === "invited" && m.date >= today).length;
 
 export const currentJob = (career: Career) => career.jobs.find((job) => !job.end);
 

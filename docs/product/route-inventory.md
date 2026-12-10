@@ -23,6 +23,7 @@
 | `/account/saved-opportunities` | Saved opportunities | `31-account-saved` |
 | `/account/profile` | Career profile; `?view=` opens experience, education, certifications, skills, documents, links or preferences | `32-account-profile*` |
 | `/account/privacy` | Privacy & Security | `35-account-privacy` |
+| `/account/meetings` | Interview invitations and online meetings | `36-account-meetings` |
 | `/account/documents` | Documents | `33-account-documents` |
 | `/account/notifications` | Notifications and settings | `34-account-notifications` |
 

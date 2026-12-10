@@ -171,7 +171,7 @@ test("authentication screens link together and demo sign-in reaches the workspac
 test("candidate workspace navigation works", async ({ page }) => {
   await page.goto("/account/overview");
   const nav = page.getByRole("navigation", { name: "My account" });
-  for (const [link, title] of [["My Applications", "My Applications"], ["Saved Opportunities", "Saved Opportunities"], ["My Documents", "My Documents"], ["Notifications & Settings", "Notifications"], ["Privacy & Security", "Privacy & Security"], ["Overview", "Your Overview"]] as const) {
+  for (const [link, title] of [["My Applications", "My Applications"], ["Meetings", "Meetings"], ["Saved Opportunities", "Saved Opportunities"], ["My Documents", "My Documents"], ["Notifications & Settings", "Notifications"], ["Privacy & Security", "Privacy & Security"], ["Overview", "Your Overview"]] as const) {
     await nav.getByRole("link", { name: link }).click();
     await expect(heading(page, title)).toBeVisible();
   }

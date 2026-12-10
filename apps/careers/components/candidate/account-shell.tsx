@@ -1,7 +1,7 @@
 "use client";
 
 import { cn } from "@avenue/ui";
-import { ArrowRight, Bell, Bookmark, FileText, Folder, House, ShieldCheck, User } from "lucide-react";
+import { ArrowRight, Bell, Bookmark, FileText, Folder, House, ShieldCheck, User, Video } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
@@ -9,14 +9,16 @@ import { Avatar } from "@/components/candidate/avatar";
 import { PageHero } from "@/components/layout/page-hero";
 import { accountLinks } from "@/components/navigation/account-links";
 import { useDemo } from "@/features/demo-state";
-import { activeApplications } from "@/lib/profile";
+import { DEMO_TODAY } from "@/lib/mock-data/opportunities";
+import { activeApplications, awaitingReply } from "@/lib/profile";
 
-const icons = { overview: House, applications: FileText, saved: Bookmark, profile: User, documents: Folder, notifications: Bell, privacy: ShieldCheck };
+const icons = { overview: House, applications: FileText, saved: Bookmark, profile: User, documents: Folder, notifications: Bell, privacy: ShieldCheck, meetings: Video };
 
 /** Candidate self-service frame. This is not an HR or recruiter dashboard. */
 export function AccountShell({ title, text, crumb, children }: { title: string; text: string; crumb: string; children: ReactNode }) {
   const pathname = usePathname();
-  const { profile, applications } = useDemo();
+  const { profile, applications, meetings } = useDemo();
+  const waiting = awaitingReply(meetings, applications, DEMO_TODAY);
   const active = activeApplications(applications).length;
 
   return (
@@ -47,6 +49,7 @@ export function AccountShell({ title, text, crumb, children }: { title: string; 
                       <Icon aria-hidden="true" className="size-4.5" />
                       {label}
                       {icon === "applications" && <span className="ml-auto rounded-full bg-ice px-2 text-xs">{active}</span>}
+                      {icon === "meetings" && waiting > 0 && <span className="ml-auto rounded-full bg-ice px-2 text-xs">{waiting}</span>}
                     </Link>
                   </li>
                 );

@@ -1,7 +1,7 @@
 "use client";
 
 import { Overlay, buttonClass, cn } from "@avenue/ui";
-import { ArrowRight, Award, Bookmark, Briefcase, Camera, Circle, CircleCheck, ExternalLink, FileText, GraduationCap, Info, Link2, Lock, Mail, MapPin, Pencil, Settings, Trash2, User, Wrench } from "lucide-react";
+import { ArrowRight, Award, Bookmark, Briefcase, Camera, Circle, CircleCheck, ExternalLink, FileText, GraduationCap, Info, Link2, Lock, Mail, MapPin, Pencil, Settings, Trash2, User, Video, Wrench } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -10,7 +10,8 @@ import { Avatar } from "@/components/candidate/avatar";
 import { LinkedInMark } from "@/features/candidate-auth/social-sign-in";
 import { useDemo, useSaved } from "@/features/demo-state";
 import { Documents } from "@/features/documents/documents";
-import { activeApplications, completion, currentJob, profileViews, type ProfileView } from "@/lib/profile";
+import { DEMO_TODAY } from "@/lib/mock-data/opportunities";
+import { activeApplications, awaitingReply, completion, currentJob, profileViews, type ProfileView } from "@/lib/profile";
 import { DetailsDialog, LinksView, OverviewView, PreferencesView, SkillsView, useLink } from "./detail-views";
 import { CertificationsView, EducationView, ExperienceView } from "./history-views";
 import { Card, NotifyProvider, useNotify } from "./ui";
@@ -66,7 +67,8 @@ function PhotoDialog({ onClose }: { onClose: () => void }) {
 }
 
 function Hero() {
-  const { profile, career, applications, documents } = useDemo();
+  const { profile, career, applications, documents, meetings } = useDemo();
+  const waiting = awaitingReply(meetings, applications, DEMO_TODAY);
   const { saved } = useSaved();
   const [dialog, setDialog] = useState<"details" | "photo" | null>(null);
   const job = currentJob(career);
@@ -119,9 +121,20 @@ function Hero() {
               </li>
             </ul>
           </div>
-          <button type="button" onClick={() => setDialog("details")} className={buttonClass({ variant: "outline" })}>
-            <Pencil aria-hidden="true" className="size-4" /> Edit Profile
-          </button>
+          <div className="flex flex-wrap gap-3">
+            <Link href="/account/meetings" className={buttonClass()}>
+              <Video aria-hidden="true" className="size-4" /> Meetings
+              {waiting > 0 && (
+                <span className="rounded-full bg-white px-2 text-xs font-semibold text-navy">
+                  {waiting}
+                  <span className="sr-only"> awaiting your reply</span>
+                </span>
+              )}
+            </Link>
+            <button type="button" onClick={() => setDialog("details")} className={buttonClass({ variant: "outline" })}>
+              <Pencil aria-hidden="true" className="size-4" /> Edit Profile
+            </button>
+          </div>
         </div>
 
         <ul className="stagger mt-4 grid gap-3 md:grid-cols-3">

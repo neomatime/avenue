@@ -1,7 +1,7 @@
 "use client";
 
 import { cn } from "@avenue/ui";
-import { Bookmark, ChevronDown, FileText, LogOut, Settings, ShieldCheck, User } from "lucide-react";
+import { Bookmark, ChevronDown, FileText, LogOut, Settings, ShieldCheck, User, Video } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useRef, useState } from "react";
@@ -11,6 +11,7 @@ import { useDemo } from "@/features/demo-state";
 export const userLinks = [
   { label: "My Profile", href: "/account/profile", icon: User },
   { label: "My Applications", href: "/account/applications", icon: FileText },
+  { label: "Meetings", href: "/account/meetings", icon: Video },
   { label: "Saved Opportunities", href: "/account/saved-opportunities", icon: Bookmark },
   { label: "Account Settings", href: "/account/notifications", icon: Settings },
   { label: "Privacy & Security", href: "/account/privacy", icon: ShieldCheck },

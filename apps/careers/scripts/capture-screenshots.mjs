@@ -44,6 +44,7 @@ const routes = {
   "32-account-profile-links": "/account/profile?view=links",
   "32-account-profile-preferences": "/account/profile?view=preferences",
   "35-account-privacy": "/account/privacy",
+  "36-account-meetings": "/account/meetings",
   "33-account-documents": "/account/documents",
   "34-account-notifications": "/account/notifications",
 };
