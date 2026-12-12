@@ -93,16 +93,16 @@ export function OpportunityRegister({ view }: { view: View }) {
       id: "published",
       header: view === "drafts" || view === "archived" ? "Last updated" : "Created",
       sort: (o) => (view === "drafts" || view === "archived" ? o.updatedAt : o.createdAt),
-      cell: (o) => <span className="whitespace-nowrap">{formatDate(view === "drafts" || view === "archived" ? o.updatedAt : o.createdAt)}</span>,
+      cell: (o) => <span className="2xl:whitespace-nowrap">{formatDate(view === "drafts" || view === "archived" ? o.updatedAt : o.createdAt)}</span>,
     },
-    { id: "closing", header: "Closing date", sort: (o) => o.closingDate, cell: (o) => <span className="whitespace-nowrap">{formatDate(o.closingDate)}</span> },
+    { id: "closing", header: "Closing date", sort: (o) => o.closingDate, cell: (o) => <span className="2xl:whitespace-nowrap">{formatDate(o.closingDate)}</span> },
     {
       id: "actions",
       header: "Actions",
       cell: (o) =>
         view === "drafts" ? (
           <span className="flex items-center gap-2">
-            <Link href={`/opportunities/create?edit=${o.id}`} className={buttonClass({ variant: "outline", size: "sm", className: "whitespace-nowrap" })}>
+            <Link href={`/opportunities/create?edit=${o.id}`} className={buttonClass({ variant: "outline", size: "sm", className: "text-center 2xl:whitespace-nowrap" })}>
               Continue editing
             </Link>
             <ActionMenu label={`More actions for ${o.title}`} actions={actions(o)} />

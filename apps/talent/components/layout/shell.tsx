@@ -5,7 +5,7 @@ import * as Menu from "@radix-ui/react-dropdown-menu";
 import * as Popover from "@radix-ui/react-popover";
 import { Bell, ChevronDown, CircleHelp, Menu as MenuIcon, RotateCcw, Search, X } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, ViewTransition, type ReactNode } from "react";
 import { cn } from "@avenue/ui";
 import { Avatar } from "@/components/ui/page";
 import { Sidebar } from "@/components/navigation/sidebar";
@@ -212,18 +212,16 @@ export function Shell({ children }: { children: ReactNode }) {
 
   return (
     <div className="flex min-h-dvh">
-      {!collapsed && (
-        // The navy runs the full height of the page while the navigation stays in view.
-        <aside aria-label="Sidebar" className="hidden w-60 shrink-0 bg-navy lg:block">
-          <div className="sticky top-0 h-dvh">
-            <Sidebar role={role} closed={closed} onToggle={toggle} />
-          </div>
-        </aside>
-      )}
+      {/* The navy runs the full height of the page while the navigation stays in view. */}
+      <aside aria-label="Sidebar" className="rail hidden shrink-0 bg-navy lg:block" data-collapsed={collapsed} inert={collapsed}>
+        <div className="rail-inner sticky top-0 h-dvh w-60">
+          <Sidebar role={role} closed={closed} onToggle={toggle} />
+        </div>
+      </aside>
 
       <Dialog.Root open={drawer} onOpenChange={setDrawer}>
         <div className="flex min-w-0 flex-1 flex-col">
-          <header className="sticky top-0 z-30 flex h-16 items-center gap-2 border-b border-line bg-white px-3 sm:gap-4 sm:px-5">
+          <header style={{ viewTransitionName: "talent-header" }} className="sticky top-0 z-30 flex h-16 items-center gap-2 border-b border-line bg-white px-3 sm:gap-4 sm:px-5">
             <Dialog.Trigger className={cn(iconButton, "lg:hidden")} aria-label="Open navigation">
               <MenuIcon aria-hidden="true" className="size-5" />
             </Dialog.Trigger>
@@ -239,20 +237,24 @@ export function Shell({ children }: { children: ReactNode }) {
             <span aria-hidden="true" className="hidden h-8 w-px bg-line sm:block" />
             <Account />
           </header>
-          <main id="main" tabIndex={-1} key={path} className="page-enter min-w-0 flex-1 px-4 py-5 sm:px-6 lg:px-8">
-            {permitted ? (
-              children
-            ) : (
-              <div className="rounded-lg border border-line bg-white p-10 text-center">
-                <h1 className="text-3xl">Not available to this role</h1>
-                <p className="mt-2 text-sm text-muted">The {roleLabels[role]} role cannot open this area. Change the role from the account menu.</p>
+          <main id="main" tabIndex={-1} className="min-w-0 flex-1 px-4 py-5 sm:px-6 lg:px-8">
+            <ViewTransition key={path} enter="page-arrive" exit="page-leave" default="none">
+              <div className="page-enter">
+                {permitted ? (
+                  children
+                ) : (
+                  <div className="rounded-lg border border-line bg-white p-10 text-center">
+                    <h1 className="text-3xl">Not available to this role</h1>
+                    <p className="mt-2 text-sm text-muted">The {roleLabels[role]} role cannot open this area. Change the role from the account menu.</p>
+                  </div>
+                )}
               </div>
-            )}
+            </ViewTransition>
           </main>
         </div>
         <Dialog.Portal>
           <Dialog.Overlay className="fixed inset-0 z-40 animate-fade bg-navy-deep/50 lg:hidden" />
-          <Dialog.Content aria-describedby={undefined} className="fixed inset-y-0 left-0 z-50 w-[min(17rem,86vw)] animate-fade lg:hidden">
+          <Dialog.Content aria-describedby={undefined} className="fixed inset-y-0 left-0 drawer-left z-50 w-[min(17rem,86vw)] lg:hidden">
             <Dialog.Title className="sr-only">Navigation</Dialog.Title>
             <Sidebar role={role} closed={closed} onToggle={toggle} onNavigate={() => setDrawer(false)} />
             <Dialog.Close className="absolute right-1 top-1 inline-flex size-10 items-center justify-center rounded-md text-white hover:bg-white/10" aria-label="Close navigation">

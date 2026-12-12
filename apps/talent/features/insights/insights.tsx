@@ -69,7 +69,7 @@ export function PipelineAnalytics() {
           </Select>
         }
       />
-      <div className="grid gap-4 xl:grid-cols-2">
+      <div className="grid gap-4 2xl:grid-cols-2">
         <Panel title="Applications reaching each stage">
           <BarList caption="Applications reaching each stage" unit="Applications" data={stages.map((s) => ({ label: s.stage, value: s.count }))} />
         </Panel>
@@ -120,7 +120,7 @@ export function SourcePerformance() {
           { icon: UserCheck, value: rows.reduce((sum, r) => sum + r.hired, 0), label: "Hires" },
         ]}
       />
-      <div className="grid gap-4 xl:grid-cols-2">
+      <div className="grid gap-4 2xl:grid-cols-2">
         <Panel title="Applications by source">
           <BarList caption="Applications by source" unit="Applications" data={rows.map((r) => ({ label: r.source, value: r.applications, note: `${percent(r.applications, db.applications.length)}%` }))} />
         </Panel>

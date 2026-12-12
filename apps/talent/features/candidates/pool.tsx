@@ -38,14 +38,14 @@ export function TalentPool() {
   const columns: Column<Candidate>[] = [
     { id: "name", header: "Candidate", sort: fullName, cell: (c) => <Person name={fullName(c)} detail={c.location} href={`/candidates/${c.id}`} /> },
     { id: "role", header: "Current role", sort: (c) => c.currentRole, cell: (c) => <span className="block">{c.currentRole}<span className="block text-xs text-muted">{c.experienceYears} years</span></span> },
-    { id: "skills", header: "Key skills", cell: (c) => <span className="flex max-w-60 flex-wrap gap-1">{c.skills.map((s) => <span key={s} className="rounded-full bg-ice-soft px-2 py-0.5 text-xs">{s}</span>)}</span> },
-    { id: "availability", header: "Availability", sort: (c) => c.availability, cell: (c) => <span className="whitespace-nowrap">{c.availability}</span> },
+    { id: "skills", header: "Key skills", cell: (c) => <span className="flex max-w-36 flex-wrap gap-1 2xl:max-w-60">{c.skills.map((s) => <span key={s} className="rounded-full bg-ice-soft px-2 py-0.5 text-xs">{s}</span>)}</span> },
+    { id: "availability", header: "Availability", sort: (c) => c.availability, cell: (c) => <span className="2xl:whitespace-nowrap">{c.availability}</span> },
     { id: "consent", header: "Consent", sort: (c) => c.consent.status, cell: (c) => <Status value={c.consent.status} /> },
     {
       id: "retention",
       header: "Keep until",
       sort: (c) => c.consent.expires,
-      cell: (c) => <span className={cn("whitespace-nowrap", c.consent.expires <= addDays(TODAY, 30) && "font-semibold text-warning")}>{formatDate(c.consent.expires)}</span>,
+      cell: (c) => <span className={cn("2xl:whitespace-nowrap", c.consent.expires <= addDays(TODAY, 30) && "font-semibold text-warning")}>{formatDate(c.consent.expires)}</span>,
     },
     {
       id: "actions",
@@ -92,7 +92,7 @@ export function TalentPool() {
           { icon: CalendarClock, value: pool.filter((c) => c.consent.status !== "Granted").length, label: "Consent needs attention" },
         ]}
       />
-      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 xl:grid-cols-[15rem_minmax(0,1fr)]">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 xl:grid-cols-[13rem_minmax(0,1fr)]">
         <nav aria-label="Segments" className="self-start rounded-lg border border-line bg-white p-2">
           <h2 className="px-2 py-1.5 text-sm text-navy">Segments</h2>
           <ul className="flex gap-1 overflow-x-auto xl:block">

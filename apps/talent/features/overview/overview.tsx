@@ -2,8 +2,10 @@
 
 import Link from "next/link";
 import { ArrowRight, Briefcase, CalendarDays, FileText, Handshake, Plus, UserCheck, Users } from "lucide-react";
+import type { CSSProperties } from "react";
 import { buttonClass } from "@avenue/ui";
 import { Kpis, PageHeader, Panel, Person, Status, Timeline } from "@/components/ui/page";
+import { CountUp, Reveal } from "@/components/ui/motion";
 import { formatDate, formatLongDate } from "@/lib/format";
 import { TODAY } from "@/lib/mock-data/seed";
 import { funnel, headline } from "@/lib/mock-services/analytics";
@@ -60,17 +62,19 @@ export function Overview() {
       <div className="grid gap-4 xl:grid-cols-3">
         {!limited && (
           <Panel title="Recruitment pipeline" action={more("/applications/kanban", "Open board")} className="xl:col-span-2">
-            <ul className="space-y-2.5">
-              {stages.map((s) => (
-                <li key={s.stage} className="grid grid-cols-[6.5rem_1fr_2.5rem] items-center gap-3 text-sm">
+            <Reveal as="ul" className="space-y-2.5">
+              {stages.map((s, i) => (
+                <li key={s.stage} style={{ "--i": i } as CSSProperties} className="grid grid-cols-[6.5rem_1fr_2.5rem] items-center gap-3 text-sm">
                   <span>{s.stage}</span>
                   <span aria-hidden="true" className="h-2.5 rounded-full bg-ice-soft">
-                    <span className="block h-full rounded-full bg-blue" style={{ width: `${(s.current / most) * 100}%` }} />
+                    <span className="grow-x block h-full rounded-full bg-blue" style={{ width: `${(s.current / most) * 100}%` }} />
                   </span>
-                  <span className="text-right font-semibold">{s.current}</span>
+                  <span className="text-right font-semibold">
+                    <CountUp value={s.current} />
+                  </span>
                 </li>
               ))}
-            </ul>
+            </Reveal>
           </Panel>
         )}
         <Panel title="Upcoming interviews" action={more("/interviews", "Calendar")} className={limited ? "xl:col-span-3" : ""}>
@@ -107,7 +111,9 @@ export function Overview() {
                   {attention.map((item) => (
                     <li key={item.label}>
                       <Link href={item.href} className="flex items-center gap-3 rounded-md bg-ice-soft px-3 py-2 hover:bg-ice">
-                        <span className="text-xl font-semibold text-navy">{item.count}</span>
+                        <span className="text-xl font-semibold text-navy">
+                          <CountUp value={item.count} />
+                        </span>
                         {item.label}
                       </Link>
                     </li>

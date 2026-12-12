@@ -165,9 +165,9 @@ export function DataTable<T>({ label, rows, columns, getId, searchText, searchPl
                     const active = sort?.id === column.id;
                     const Icon = !active ? ArrowUpDown : sort!.down ? ArrowDown : ArrowUp;
                     return (
-                      <th key={column.id} scope="col" aria-sort={active ? (sort!.down ? "descending" : "ascending") : undefined} className={cn("whitespace-nowrap px-3 py-2.5 text-[0.6875rem] font-semibold uppercase tracking-wider text-navy", column.className)}>
+                      <th key={column.id} scope="col" aria-sort={active ? (sort!.down ? "descending" : "ascending") : undefined} className={cn("px-2 py-2.5 text-[0.6875rem] font-semibold uppercase text-navy 2xl:whitespace-nowrap 2xl:px-3 2xl:tracking-wider", column.className)}>
                         {column.sort ? (
-                          <button type="button" onClick={() => setSort({ id: column.id, down: active ? !sort!.down : false })} className="inline-flex min-h-6 items-center gap-1 uppercase tracking-wider">
+                          <button type="button" onClick={() => setSort({ id: column.id, down: active ? !sort!.down : false })} className="inline-flex min-h-6 items-center gap-1 text-left uppercase 2xl:tracking-wider">
                             {column.header}
                             <Icon aria-hidden="true" className={cn("size-3", !active && "text-muted")} />
                           </button>
@@ -190,7 +190,7 @@ export function DataTable<T>({ label, rows, columns, getId, searchText, searchPl
                         </td>
                       )}
                       {columns.map((column) => (
-                        <td key={column.id} className={cn("px-3 py-2.5 align-middle", column.className)}>
+                        <td key={column.id} className={cn("px-2 py-2.5 align-middle 2xl:px-3", column.className)}>
                           {column.cell(row)}
                         </td>
                       ))}

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowLeft, type LucideIcon } from "lucide-react";
 import { useEffect, type ReactNode } from "react";
 import { buttonClass, cn } from "@avenue/ui";
+import { CountUp } from "@/components/ui/motion";
 import { initials } from "@/lib/format";
 
 export function PageHeader({ crumbs = [], title, description, actions }: { crumbs?: { label: string; href?: string }[]; title: string; description?: ReactNode; actions?: ReactNode }) {
@@ -65,7 +66,7 @@ export type Kpi = { icon: LucideIcon; value: ReactNode; label: string; note?: st
 
 export function Kpis({ items }: { items: Kpi[] }) {
   return (
-    <ul className={cn("mb-4 grid gap-3 sm:grid-cols-2", items.length === 6 ? "lg:grid-cols-3 2xl:grid-cols-6" : items.length === 5 ? "lg:grid-cols-5" : "xl:grid-cols-4")}>
+    <ul className={cn("stagger mb-4 grid gap-3 sm:grid-cols-2", items.length === 6 ? "lg:grid-cols-3 2xl:grid-cols-6" : items.length === 5 ? "lg:grid-cols-5" : "xl:grid-cols-4")}>
       {items.map(({ icon: Icon, value, label, note, href }) => {
         const inner = (
           <>
@@ -73,7 +74,9 @@ export function Kpis({ items }: { items: Kpi[] }) {
               <Icon aria-hidden="true" strokeWidth={1.6} className="size-5" />
             </span>
             <span className="min-w-0">
-              <span className="block text-2xl font-semibold leading-tight text-navy">{value}</span>
+              <span className="block text-2xl font-semibold leading-tight text-navy">
+                <CountUp value={value} />
+              </span>
               <span className="block text-xs text-muted">{label}</span>
               {note && <span className="block text-[0.6875rem] text-muted">{note}</span>}
             </span>
@@ -83,7 +86,7 @@ export function Kpis({ items }: { items: Kpi[] }) {
         return (
           <li key={label}>
             {href ? (
-              <Link href={href} className={cn(box, "transition-colors hover:border-pale hover:bg-ice-soft/50")}>
+              <Link href={href} className={cn(box, "kpi-link hover:border-pale hover:bg-ice-soft/50")}>
                 {inner}
               </Link>
             ) : (
