@@ -10,6 +10,12 @@ async function choose(page: Page, label: string | RegExp, option: string) {
   await page.getByRole("option", { name: option, exact: true }).click();
 }
 
+test("landing page has no photographs", async ({ page }) => {
+  await page.goto("/");
+  // The only image left in the page body or footer is the AVENUE wordmark.
+  await expect(page.locator('main img, footer img:not([alt="AVENUE"])')).toHaveCount(0);
+});
+
 test("landing page renders and search carries into All Opportunities", async ({ page }) => {
   await page.goto("/");
   await expect(heading(page, "Your next chapter starts here.")).toBeVisible();
@@ -203,7 +209,10 @@ test.describe("mobile", () => {
     await nav.getByRole("link", { name: "All Opportunities" }).click();
     await expect(heading(page, "All Opportunities")).toBeVisible();
     await page.getByRole("button", { name: "Filters" }).click();
-    await page.getByRole("dialog").getByLabel(/^Finance/).check();
+    // The choice round-trips through the URL, so the tick can land a moment after the click.
+    const finance = page.getByRole("dialog").getByLabel(/^Finance/);
+    await finance.click();
+    await expect(finance).toBeChecked();
     await page.getByRole("button", { name: "Show 8 Opportunities" }).click();
     await expect(page.getByRole("dialog")).toHaveCount(0);
   });

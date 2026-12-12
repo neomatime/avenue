@@ -1,6 +1,5 @@
 import { buttonClass } from "@avenue/ui";
 import { ArrowRight, BookOpen, Calendar, ChartNoAxesColumnIncreasing, CircleCheck, FileUser, Search, Target, Users } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import { OpportunityCard } from "@/components/opportunities/opportunity-card";
 import { HeroSearch } from "@/features/tenant-portal/hero-search";
@@ -26,9 +25,6 @@ export default function LandingPage() {
   return (
     <>
       <section className="relative isolate bg-ice-soft">
-        <div className="hero-image relative h-52 overflow-hidden sm:h-72 lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[62%] lg:[mask-image:linear-gradient(to_right,transparent,black_28%)]">
-          <Image src={tenant.hero.image} alt="" fill priority sizes="(min-width: 1024px) 62vw, 100vw" className="object-cover" />
-        </div>
         <div className="hero-copy container-page relative py-10 lg:py-16">
           <h1 className="max-w-xl text-5xl font-extralight sm:text-6xl">{tenant.hero.title}</h1>
           <p className="mt-4 max-w-md text-base">{tenant.hero.text}</p>
@@ -54,17 +50,13 @@ export default function LandingPage() {
         </ul>
       </section>
 
-      <section className="grid bg-white lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-        <div data-reveal="left" className="relative min-h-48 overflow-hidden">
-          <Image src="/images/building-sign-band.webp" alt="The HIMARK building" fill sizes="(min-width: 1024px) 42vw, 100vw" className="drift object-cover" />
-        </div>
-        <div data-reveal="right" className="px-5 py-8 sm:px-8">
-          <p className="eyebrow">Life at {tenant.name}</p>
-          <h2 className="mt-1 text-3xl">
-            More than a job.
-            <br />A place to grow, contribute, and belong.
-          </h2>
-          <ul className="mt-6 grid gap-6 sm:grid-cols-2 2xl:grid-cols-4">
+      <section className="bg-white">
+        <div className={`container-page ${band}`}>
+          <div data-reveal="left">
+            <p className="eyebrow">Life at {tenant.name}</p>
+            <h2 className="mt-1 text-3xl">More than a job. A place to grow, contribute, and belong.</h2>
+          </div>
+          <ul className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
             {lifeValues.map((value) => {
               const Icon = valueIcons[value.icon];
               return (
@@ -124,7 +116,7 @@ export default function LandingPage() {
       </section>
 
       <section className="bg-white">
-        <div className="container-page grid items-center gap-8 py-10 lg:grid-cols-[19rem_22rem_minmax(0,1fr)]">
+        <div className={`container-page items-center ${band}`}>
           <div data-reveal="left">
             <p className="eyebrow">Employee spotlight</p>
             <h2 className="mt-1 text-3xl">Real stories from our people.</h2>
@@ -133,10 +125,7 @@ export default function LandingPage() {
               Life at {tenant.name}
             </Link>
           </div>
-          <div data-reveal="scale" className="overflow-hidden rounded-lg">
-            <Image src="/images/portrait-spotlight.webp" alt="" width={363} height={115} sizes="(min-width: 1024px) 352px, 100vw" className="drift h-44 w-full object-cover object-center" />
-          </div>
-          <figure data-reveal="right">
+          <figure data-reveal="right" className="max-w-2xl border-l-2 border-blue pl-6">
             <blockquote className="text-xl font-light italic">“{spotlight.quote}”</blockquote>
             <figcaption className="mt-3 text-sm">
               <span className="font-semibold">— {spotlight.name}</span>

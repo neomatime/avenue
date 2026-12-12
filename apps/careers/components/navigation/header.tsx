@@ -2,7 +2,6 @@
 
 import { Overlay, buttonClass, cn } from "@avenue/ui";
 import { ArrowRight, Bell, Bookmark, Briefcase, ChevronDown, CircleHelp, Clock, MapPin, Menu, Star } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -84,7 +83,6 @@ function MegaMenu({ onNavigate }: { onNavigate: () => void }) {
             </ul>
           </div>
           <div className="zoom relative overflow-hidden rounded-lg bg-navy p-5 text-white">
-            <Image src="/images/panel-dark.webp" alt="" fill sizes="280px" className="object-cover" />
             <div className="relative flex h-full flex-col items-start justify-between gap-6">
               <div>
                 <p className="text-xs font-bold uppercase tracking-widest">Featured</p>
