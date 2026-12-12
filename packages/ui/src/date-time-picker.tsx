@@ -57,8 +57,10 @@ export function DateTimePicker({ id, label, error, hint, optional, className, da
   const slots = useRef<HTMLDivElement>(null);
   const slotBlocked = (day: string, slot: string) => !!isTimeUnavailable?.(day, slot);
   const tabSlot = time && !slotBlocked(date, time) ? time : times.find((slot) => !slotBlocked(date, slot));
-  const text = date ? `${short(date)} ${time ? `at ${time}` : "· choose a time"}` : placeholder;
-  const spoken = date ? `${long(date)}${time ? ` at ${time}` : ", no time yet"}` : placeholder;
+  // With no times on offer it is a date picker.
+  const dateOnly = times.length === 0;
+  const text = !date ? placeholder : dateOnly ? short(date) : `${short(date)} ${time ? `at ${time}` : "· choose a time"}`;
+  const spoken = !date ? placeholder : dateOnly ? long(date) : `${long(date)}${time ? ` at ${time}` : ", no time yet"}`;
 
   const onSlotKeyDown = (event: KeyboardEvent) => {
     const buttons = [...(slots.current?.querySelectorAll<HTMLButtonElement>("button:not(:disabled)") ?? [])];
@@ -135,7 +137,7 @@ export function DateTimePicker({ id, label, error, hint, optional, className, da
               event.preventDefault();
               grid.current?.querySelector<HTMLButtonElement>('[tabindex="0"]')?.focus();
             }}
-            className="z-[60] max-h-[var(--radix-popover-content-available-height)] w-[19rem] animate-menu overflow-y-auto sm:w-[27rem] rounded-lg border border-line bg-white p-3 text-ink shadow-raised"
+            className={cn("z-[60] max-h-[var(--radix-popover-content-available-height)] w-[19rem] animate-menu overflow-y-auto rounded-lg border border-line bg-white p-3 text-ink shadow-raised", !dateOnly && "sm:w-[27rem]")}
           >
             <div className="sm:flex sm:gap-3">
             <div className="sm:w-[17.5rem]">
@@ -178,6 +180,7 @@ export function DateTimePicker({ id, label, error, hint, optional, className, da
                               setFocused(iso);
                               // Keep the chosen time if the new day still offers it.
                               onChange(iso, time && !slotBlocked(iso, time) ? time : "");
+                              if (dateOnly) return setOpen(false);
                               requestAnimationFrame(() => slots.current?.querySelector<HTMLButtonElement>('[tabindex="0"]')?.focus());
                             }}
                             className={cn("size-10 rounded-md transition-colors", iso === date ? "bg-navy text-white" : blocked(iso) ? "cursor-not-allowed text-muted/50 line-through" : "font-medium hover:bg-ice")}
@@ -194,6 +197,7 @@ export function DateTimePicker({ id, label, error, hint, optional, className, da
               </tbody>
             </table>
             </div>
+            {!dateOnly && (
             <div className="mt-3 border-t border-line pt-3 sm:mt-0 sm:flex sm:flex-1 sm:flex-col sm:border-l sm:border-t-0 sm:pl-3 sm:pt-0">
               <p id={`${id}-times`} className="mb-2 text-sm font-semibold sm:flex sm:h-10 sm:items-center">
                 Time
@@ -221,10 +225,16 @@ export function DateTimePicker({ id, label, error, hint, optional, className, da
                 <p className="text-sm text-muted">Choose a date first.</p>
               )}
             </div>
+            )}
             </div>
           </Popover.Content>
         </Popover.Portal>
       </Popover.Root>
     </Field>
   );
+}
+
+/** The same calendar for a date on its own. */
+export function DatePicker({ value, onChange, placeholder = "Select date", ...props }: Omit<Props, "date" | "time" | "onChange" | "times" | "isTimeUnavailable"> & { value: string; onChange: (date: string) => void }) {
+  return <DateTimePicker {...props} placeholder={placeholder} date={value} time="" times={[]} onChange={onChange} />;
 }

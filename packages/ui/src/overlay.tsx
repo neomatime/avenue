@@ -13,9 +13,10 @@ type Props = {
   children: ReactNode;
   /** "drawer" slides in from the right; "modal" is centred. */
   variant?: "modal" | "drawer";
+  className?: string;
 };
 
-export function Overlay({ open, onOpenChange, title, description, children, variant = "modal" }: Props) {
+export function Overlay({ open, onOpenChange, title, description, children, variant = "modal", className }: Props) {
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
@@ -27,6 +28,7 @@ export function Overlay({ open, onOpenChange, title, description, children, vari
             variant === "drawer"
               ? "inset-y-0 right-0 w-[min(22rem,100%)] animate-drawer"
               : "left-1/2 top-1/2 max-h-[90dvh] w-[min(28rem,calc(100%-2rem))] -translate-x-1/2 -translate-y-1/2 animate-fade rounded-lg",
+            className,
           )}
         >
           <div className="mb-4 flex items-start justify-between gap-4">
