@@ -1,0 +1,127 @@
+/*
+ * The parts of the AVENUE motion standard that Careers and Talent share. Each app imports this and
+ * adds its own entrances. Follows the premium-standard skill.
+ */
+@theme {
+  --ease-glide: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-cinema: cubic-bezier(0.76, 0, 0.18, 1);
+}
+
+/* ---- Screen to screen: the old screen lifts away while the header holds still ---- */
+
+@keyframes leave {
+  to {
+    opacity: 0;
+    translate: 0 -12px;
+  }
+}
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-old(root) {
+  display: none;
+}
+::view-transition-new(root) {
+  animation: none;
+}
+::view-transition-old(.page-leave) {
+  animation: leave 240ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+::view-transition-new(.page-arrive) {
+  animation: none; /* its sections rise by themselves */
+}
+::view-transition-group(app-header),
+::view-transition-group(app-aside) {
+  animation: none;
+  z-index: 100;
+}
+::view-transition-old(app-header),
+::view-transition-old(app-aside) {
+  display: none;
+}
+::view-transition-new(app-header),
+::view-transition-new(app-aside) {
+  animation: none;
+}
+
+/* ---- Charts and figures, inside <Reveal> ---- */
+
+.grow-x {
+  transform-origin: left;
+  transition:
+    scale 1.2s var(--ease-glide) calc(250ms + var(--i, 0) * 80ms),
+    width 800ms var(--ease-glide),
+    background-color 300ms;
+}
+.grow-y {
+  transform-origin: bottom;
+  transition:
+    scale 1.2s var(--ease-glide) calc(250ms + var(--i, 0) * 60ms),
+    height 800ms var(--ease-glide),
+    background-color 200ms;
+}
+.arrive {
+  transition:
+    opacity 700ms var(--ease-glide) calc(400ms + var(--i, 0) * 80ms),
+    translate 700ms var(--ease-glide) calc(400ms + var(--i, 0) * 80ms);
+}
+[data-revealed="false"] .grow-x {
+  scale: 0 1;
+}
+[data-revealed="false"] .grow-y {
+  scale: 1 0;
+}
+[data-revealed="false"] .arrive {
+  opacity: 0;
+  translate: 0 8px;
+}
+
+/*
+ * ---- No scrollbars ----
+ * Everything still scrolls by wheel, touch and keyboard. Areas that scroll sideways get a slim one
+ * only while the pointer is over them, so a mouse user can still reach the far side.
+ */
+* {
+  scrollbar-width: none;
+}
+*::-webkit-scrollbar {
+  display: none;
+}
+@media (hover: hover) {
+  .overflow-x-auto {
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+  }
+  .overflow-x-auto:hover,
+  .overflow-x-auto:focus-within {
+    scrollbar-color: color-mix(in srgb, var(--color-blue) 35%, transparent) transparent;
+  }
+}
+
+/* A strip or list that carries on past its edge dissolves there to say so. */
+.fade-end {
+  mask-image: linear-gradient(black calc(100% - 1.75rem), transparent);
+}
+@media (width < 64rem) {
+  .fade-right {
+    padding-right: 2rem;
+    mask-image: linear-gradient(to right, black calc(100% - 2rem), transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

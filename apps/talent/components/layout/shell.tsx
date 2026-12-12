@@ -3,7 +3,7 @@
 import * as Dialog from "@radix-ui/react-dialog";
 import * as Menu from "@radix-ui/react-dropdown-menu";
 import * as Popover from "@radix-ui/react-popover";
-import { Bell, ChevronDown, CircleHelp, Menu as MenuIcon, RotateCcw, Search, X } from "lucide-react";
+import { Bell, ChevronDown, CircleHelp, LogOut, Menu as MenuIcon, RotateCcw, Search, X } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState, ViewTransition, type ReactNode } from "react";
 import { cn } from "@avenue/ui";
@@ -11,6 +11,7 @@ import { Avatar } from "@/components/ui/page";
 import { Sidebar } from "@/components/navigation/sidebar";
 import { activeHref, roleLabels, visibleNavigation } from "@/lib/configuration/navigation";
 import { candidateOf, fullName, roleOf } from "@/lib/mock-services/logic";
+import { endSession } from "@/lib/mock-services/session";
 import { useStore } from "@/lib/mock-services/store";
 import type { RoleId } from "@/lib/mock-data/types";
 
@@ -191,14 +192,29 @@ function Account() {
           <Menu.Item className={item} onSelect={() => window.location.assign("/overview")}>
             <RotateCcw aria-hidden="true" className="size-4" /> Reset demonstration data
           </Menu.Item>
+          <Menu.Item
+            className={item}
+            onSelect={() => {
+              endSession();
+              // A full page load again, so nothing from this visit stays in memory.
+              // eslint-disable-next-line @next/next/no-location-assign-relative-destination
+              window.location.assign("/sign-in");
+            }}
+          >
+            <LogOut aria-hidden="true" className="size-4" /> Sign out
+          </Menu.Item>
         </Menu.Content>
       </Menu.Portal>
     </Menu.Root>
   );
 }
 
-/** Sidebar, header and page area shared by every workspace page. */
+/** Sidebar, header and page area shared by every workspace page. The sign-in page stands alone. */
 export function Shell({ children }: { children: ReactNode }) {
+  return usePathname() === "/sign-in" ? children : <Workspace>{children}</Workspace>;
+}
+
+function Workspace({ children }: { children: ReactNode }) {
   const { role } = useStore();
   const path = usePathname();
   const [drawer, setDrawer] = useState(false);
@@ -221,7 +237,7 @@ export function Shell({ children }: { children: ReactNode }) {
 
       <Dialog.Root open={drawer} onOpenChange={setDrawer}>
         <div className="flex min-w-0 flex-1 flex-col">
-          <header style={{ viewTransitionName: "talent-header" }} className="sticky top-0 z-30 flex h-16 items-center gap-2 border-b border-line bg-white px-3 sm:gap-4 sm:px-5">
+          <header style={{ viewTransitionName: "app-header" }} className="sticky top-0 z-30 flex h-16 items-center gap-2 border-b border-line bg-white px-3 sm:gap-4 sm:px-5">
             <Dialog.Trigger className={cn(iconButton, "lg:hidden")} aria-label="Open navigation">
               <MenuIcon aria-hidden="true" className="size-5" />
             </Dialog.Trigger>

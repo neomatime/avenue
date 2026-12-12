@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "@avenue/design-tokens/theme.css";
+@import "@avenue/design-tokens/motion.css";
 @import "./motion.css";
 @source "../../../packages/ui/src";
 
@@ -64,25 +65,4 @@ progress::-webkit-progress-value {
 }
 progress::-moz-progress-bar {
   background: var(--color-blue);
-}
-
-/*
- * No scrollbars. Everything still scrolls by wheel, touch and keyboard. Areas that scroll sideways
- * get a slim one only while the pointer is over them, so a mouse user can still reach the far columns.
- */
-* {
-  scrollbar-width: none;
-}
-*::-webkit-scrollbar {
-  display: none;
-}
-@media (hover: hover) {
-  .overflow-x-auto {
-    scrollbar-width: thin;
-    scrollbar-color: transparent transparent;
-  }
-  .overflow-x-auto:hover,
-  .overflow-x-auto:focus-within {
-    scrollbar-color: color-mix(in srgb, var(--color-blue) 35%, transparent) transparent;
-  }
 }

@@ -3,9 +3,8 @@
 import Link from "next/link";
 import { ArrowRight, Briefcase, CalendarDays, FileText, Handshake, Plus, UserCheck, Users } from "lucide-react";
 import type { CSSProperties } from "react";
-import { buttonClass } from "@avenue/ui";
+import { CountUp, Reveal, buttonClass } from "@avenue/ui";
 import { Kpis, PageHeader, Panel, Person, Status, Timeline } from "@/components/ui/page";
-import { CountUp, Reveal } from "@/components/ui/motion";
 import { formatDate, formatLongDate } from "@/lib/format";
 import { TODAY } from "@/lib/mock-data/seed";
 import { funnel, headline } from "@/lib/mock-services/analytics";

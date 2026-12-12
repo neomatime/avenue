@@ -24,8 +24,8 @@ export function AccountShell({ title, text, crumb, children }: { title: string; 
   return (
     <>
       <PageHero crumbs={[{ label: "My Account", href: "/account/overview" }, { label: crumb }]} title={title} text={text} image="/images/hero-saved.webp" />
-      <div className="container-page grid items-start gap-8 py-6 lg:grid-cols-[16rem_minmax(0,1fr)]">
-        <div className="min-w-0 lg:border-r lg:border-line lg:pr-6">
+      <div className="account-frame container-page grid items-start gap-8 py-6 lg:grid-cols-[16rem_minmax(0,1fr)]">
+        <div style={{ viewTransitionName: "app-aside" }} className="min-w-0 lg:border-r lg:border-line lg:pr-6">
           <div className="mb-5 hidden items-center gap-4 border-b border-line pb-5 lg:flex">
             <Avatar profile={profile} size={72} />
             <div>
@@ -39,7 +39,7 @@ export function AccountShell({ title, text, crumb, children }: { title: string; 
             </div>
           </div>
           <nav aria-label="My account">
-            <ul className="flex gap-1 overflow-x-auto pb-2 lg:block lg:space-y-1 lg:pb-0">
+            <ul className="fade-right flex gap-1 overflow-x-auto pb-2 lg:block lg:space-y-1 lg:pb-0">
               {accountLinks.map(({ label, href, icon }) => {
                 const Icon = icons[icon];
                 const current = pathname.startsWith(href);

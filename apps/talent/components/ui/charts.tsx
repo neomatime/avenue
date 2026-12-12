@@ -1,8 +1,7 @@
 "use client";
 
 import { useState, type CSSProperties } from "react";
-import { cn } from "@avenue/ui";
-import { CountUp, Reveal } from "@/components/ui/motion";
+import { CountUp, Reveal, cn } from "@avenue/ui";
 
 // Every chart here shows one series, so one hue carries magnitude and text stays in ink.
 type Datum = { label: string; value: number; note?: string };

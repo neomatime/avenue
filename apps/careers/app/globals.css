@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "@avenue/design-tokens/theme.css";
+@import "@avenue/design-tokens/motion.css";
 @import "./motion.css";
 @source "../../../packages/ui/src";
 
@@ -46,16 +47,6 @@
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
 }
 
 /* Keep focused controls clear of the cookie banner (WCAG 2.4.11). */

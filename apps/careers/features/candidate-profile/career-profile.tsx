@@ -1,6 +1,6 @@
 "use client";
 
-import { Overlay, buttonClass, cn } from "@avenue/ui";
+import { Overlay, buttonClass, cn, CountUp, useReveal } from "@avenue/ui";
 import { ArrowRight, Award, Bookmark, Briefcase, Camera, Circle, CircleCheck, ExternalLink, FileText, GraduationCap, Info, Link2, Lock, Mail, MapPin, Pencil, Settings, Trash2, User, Video, Wrench } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -211,19 +211,22 @@ function LinkedInCard() {
 function Strength() {
   const { profile, career, documents } = useDemo();
   const { items, percent } = completion(profile, career, documents);
+  const [ring, shown] = useReveal<HTMLDivElement>();
   const radius = 52;
   const length = 2 * Math.PI * radius;
 
   return (
     <Card title="Profile Strength">
       <div className="flex flex-wrap items-center gap-4">
-        <div role="progressbar" aria-label="Profile completion" aria-valuenow={percent} aria-valuemin={0} aria-valuemax={100} className="relative mx-auto size-28 shrink-0">
+        <div ref={ring} role="progressbar" aria-label="Profile completion" aria-valuenow={percent} aria-valuemin={0} aria-valuemax={100} className="relative mx-auto size-28 shrink-0">
           <svg aria-hidden="true" viewBox="0 0 120 120" className="size-full -rotate-90">
             <circle cx="60" cy="60" r={radius} fill="none" strokeWidth="9" className="stroke-ice" />
-            <circle cx="60" cy="60" r={radius} fill="none" strokeWidth="9" strokeLinecap="round" strokeDasharray={length} strokeDashoffset={length * (1 - percent / 100)} className="stroke-navy transition-[stroke-dashoffset] duration-1000 ease-glide" />
+            <circle cx="60" cy="60" r={radius} fill="none" strokeWidth="9" strokeLinecap="round" strokeDasharray={length} strokeDashoffset={length * (1 - (shown ? percent : 0) / 100)} className="stroke-navy transition-[stroke-dashoffset] delay-300 duration-[1500ms] ease-glide" />
           </svg>
           <span className="absolute inset-0 flex flex-col items-center justify-center">
-            <span className="text-3xl">{percent}%</span>
+            <span className="text-3xl">
+              <CountUp value={`${percent}%`} />
+            </span>
             <span className="text-xs text-muted">Complete</span>
           </span>
         </div>
@@ -259,7 +262,7 @@ function Profile() {
       <Hero />
       <div className="grid items-start gap-4 lg:grid-cols-[14rem_minmax(0,1fr)] xl:grid-cols-[15rem_minmax(0,1fr)_22rem]">
         <nav aria-label="Profile sections" className="min-w-0 rounded-xl border border-line bg-white p-2 shadow-soft lg:sticky lg:top-20 lg:row-span-2 xl:row-span-1">
-          <ul className="flex gap-1 overflow-x-auto lg:block lg:space-y-1">
+          <ul className="fade-right flex gap-1 overflow-x-auto lg:block lg:space-y-1">
             {profileViews.map(({ id, label }) => {
               const Icon = icons[id];
               const current = id === view;

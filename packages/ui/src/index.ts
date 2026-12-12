@@ -7,3 +7,4 @@ export * from "./overlay";
 export * from "./navigation";
 export * from "./month-picker";
 export * from "./date-time-picker";
+export * from "./motion";

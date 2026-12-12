@@ -1,4 +1,4 @@
-import { buttonClass } from "@avenue/ui";
+import { buttonClass, CountUp } from "@avenue/ui";
 import { ArrowRight, BookOpen, Calendar, ChartNoAxesColumnIncreasing, CircleCheck, FileUser, Search, Target, Users } from "lucide-react";
 import Link from "next/link";
 import { OpportunityCard } from "@/components/opportunities/opportunity-card";
@@ -107,7 +107,10 @@ export default function LandingPage() {
               <Link href={`/categories/${c.slug}`} className="nudge flex min-h-14 items-center justify-between gap-3 transition-colors duration-300 hover:text-blue">
                 <span className="text-lg font-light">{c.name}</span>
                 <span className="flex items-center gap-3 text-sm text-muted">
-                  {open.filter((o) => o.categorySlug === c.slug).length} roles <ArrowRight aria-hidden="true" className="size-4" />
+                  <span>
+                    <CountUp value={open.filter((o) => o.categorySlug === c.slug).length} /> roles
+                  </span>
+                  <ArrowRight aria-hidden="true" className="size-4" />
                 </span>
               </Link>
             </li>

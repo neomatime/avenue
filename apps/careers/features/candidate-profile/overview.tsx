@@ -1,5 +1,6 @@
 "use client";
 
+import { CountUp } from "@avenue/ui";
 import { ArrowRight, Bookmark, FileText, Folder } from "lucide-react";
 import Link from "next/link";
 import { ApplicationRows } from "@/features/applications/application-list";
@@ -18,15 +19,17 @@ export function Overview() {
   return (
     <div className="space-y-8">
       <h2 className="text-3xl">Welcome back, {profile.firstName}</h2>
-      <ul className="grid gap-4 sm:grid-cols-3">
+      <ul className="stagger grid gap-4 sm:grid-cols-3">
         {summaries.map(({ label, value, href, icon: Icon }) => (
           <li key={label}>
-            <Link href={href} className="flex items-center gap-4 rounded-lg border border-line bg-white p-5 hover:border-line-strong">
+            <Link href={href} className="lift flex h-full items-center gap-4 rounded-lg border border-line bg-white p-5">
               <span className="flex size-11 items-center justify-center rounded-lg bg-ice-soft text-blue">
                 <Icon aria-hidden="true" className="size-5" />
               </span>
               <span>
-                <span className="block text-3xl font-light">{value}</span>
+                <span className="block text-3xl font-light">
+                  <CountUp value={value} />
+                </span>
                 <span className="text-sm text-muted">{label}</span>
               </span>
             </Link>

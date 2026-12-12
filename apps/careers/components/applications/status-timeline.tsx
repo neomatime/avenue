@@ -1,5 +1,6 @@
-import { Badge, cn } from "@avenue/ui";
+import { Badge, Reveal, cn } from "@avenue/ui";
 import { Calendar, Check, FileSearch, Flag, Inbox, Users } from "lucide-react";
+import type { CSSProperties } from "react";
 import { statusSteps } from "@/lib/mock-data/types";
 
 const details = [
@@ -13,14 +14,14 @@ const details = [
 /** Candidate-safe status only. Steps up to `current` have been reached. */
 export function StatusTimeline({ current }: { current: number }) {
   return (
-    <ol className="grid gap-5 md:grid-cols-5 md:gap-3">
+    <Reveal as="ol" className="grid gap-5 md:grid-cols-5 md:gap-3">
       {statusSteps.map((label, i) => {
         const { icon: Icon, text } = details[i]!;
         const reached = i <= current;
         return (
-          <li key={label} aria-current={i === current ? "step" : undefined} className="relative flex gap-4 md:block md:text-center">
-            {i < statusSteps.length - 1 && <span aria-hidden="true" className={cn("absolute left-1/2 top-6 hidden h-px w-full md:block", i < current ? "bg-blue" : "bg-blue/25")} />}
-            <span className={cn("relative mx-0 flex size-12 shrink-0 items-center justify-center rounded-full border md:mx-auto", reached ? "border-blue bg-blue text-white" : "border-blue/30 bg-white text-blue")}>
+          <li key={label} style={{ "--i": i } as CSSProperties} aria-current={i === current ? "step" : undefined} className="relative flex gap-4 md:block md:text-center">
+            {i < statusSteps.length - 1 && <span aria-hidden="true" className={cn("grow-x absolute left-1/2 top-6 hidden h-px w-full md:block", i < current ? "bg-blue" : "bg-blue/25")} />}
+            <span className={cn("arrive relative mx-0 flex size-12 shrink-0 items-center justify-center rounded-full border md:mx-auto", reached ? "border-blue bg-blue text-white" : "border-blue/30 bg-white text-blue")}>
               {reached ? <Check aria-hidden="true" className="size-5" /> : <Icon aria-hidden="true" className="size-5" />}
             </span>
             <div>
@@ -31,6 +32,6 @@ export function StatusTimeline({ current }: { current: number }) {
           </li>
         );
       })}
-    </ol>
+    </Reveal>
   );
 }

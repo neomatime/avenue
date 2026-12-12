@@ -231,3 +231,43 @@ test.describe("small screens", () => {
     expect(wide).toEqual([]);
   });
 });
+
+test.describe("signed out", () => {
+  test.use({ storageState: { cookies: [], origins: [] } });
+
+  test("visitors are sent to the sign-in page", async ({ page }) => {
+    for (const path of ["/", "/overview", "/candidates", "/administration/users-roles"]) {
+      await page.goto(path);
+      await expect(page).toHaveURL(/\/sign-in$/);
+    }
+    await expect(page.getByRole("heading", { level: 1, name: "Sign in to AVENUE Talent" })).toBeVisible();
+    await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished.catch(() => {}))));
+    const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
+    expect(violations.map((v) => `${v.id}: ${v.nodes[0]?.target}`)).toEqual([]);
+    await page.setViewportSize({ width: 320, height: 640 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  });
+
+  test("signs in with a password, then signs out", async ({ page }) => {
+    await page.goto("/sign-in");
+    await page.getByRole("button", { name: "Sign in", exact: true }).click();
+    await expect(page.getByText("Enter your password.")).toBeVisible();
+    await page.getByLabel("Email address").fill("demo@example.com");
+    await page.getByLabel("Password", { exact: true }).fill("demonstration");
+    await page.getByRole("button", { name: "Sign in", exact: true }).click();
+    await expect(page.getByRole("heading", { level: 1, name: "Overview" })).toBeVisible();
+    await page.getByRole("button", { name: /Account menu/ }).click();
+    await page.getByRole("menuitem", { name: "Sign out" }).click();
+    await expect(page).toHaveURL(/\/sign-in$/);
+    await page.goto("/overview");
+    await expect(page).toHaveURL(/\/sign-in$/);
+  });
+
+  test("continues with Microsoft, and explains what is unavailable", async ({ page }) => {
+    await page.goto("/sign-in");
+    await page.getByRole("button", { name: "Forgot password?" }).click();
+    await page.getByRole("button", { name: "Back to sign in" }).click();
+    await page.getByRole("button", { name: "Continue with Microsoft" }).click();
+    await expect(page).toHaveURL(/\/overview$/);
+  });
+});

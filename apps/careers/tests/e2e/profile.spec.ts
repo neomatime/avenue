@@ -24,6 +24,8 @@ test("avatar menu replaces Sign In for the demonstration candidate", async ({ pa
   await expect(page.getByRole("button", { name: /Account menu/ })).toHaveCount(0);
   await page.goto("/sign-in");
   await page.getByRole("button", { name: /Continue with Google/ }).click();
+  // The account button shows before the app has moved on; wait to arrive before using it.
+  await expect(page).not.toHaveURL(/sign-in/);
   await expect(page.getByRole("link", { name: "Sign In" })).toHaveCount(0);
 
   const menu = page.getByRole("button", { name: "Account menu for Thabo Mokoena" });

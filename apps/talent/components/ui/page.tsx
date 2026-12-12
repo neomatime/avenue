@@ -3,8 +3,7 @@
 import Link from "next/link";
 import { ArrowLeft, type LucideIcon } from "lucide-react";
 import { useEffect, type ReactNode } from "react";
-import { buttonClass, cn } from "@avenue/ui";
-import { CountUp } from "@/components/ui/motion";
+import { CountUp, buttonClass, cn } from "@avenue/ui";
 import { initials } from "@/lib/format";
 
 export function PageHeader({ crumbs = [], title, description, actions }: { crumbs?: { label: string; href?: string }[]; title: string; description?: ReactNode; actions?: ReactNode }) {

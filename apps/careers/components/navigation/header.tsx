@@ -1,6 +1,6 @@
 "use client";
 
-import { Overlay, buttonClass, cn } from "@avenue/ui";
+import { Overlay, buttonClass, cn, usePresence } from "@avenue/ui";
 import { ArrowRight, Bell, Bookmark, Briefcase, ChevronDown, CircleHelp, Clock, MapPin, Menu, Star } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -27,11 +27,12 @@ const byLocation = [
 
 const menuLink = "nudge flex min-h-8 items-center justify-between gap-3 rounded-sm text-sm transition-colors duration-300 hover:text-blue";
 
-function MegaMenu({ onNavigate }: { onNavigate: () => void }) {
+function MegaMenu({ state, onNavigate }: { state: ReturnType<typeof usePresence>["props"]; onNavigate: () => void }) {
   const heading = "eyebrow mb-4";
   return (
     <div
       id="explore-menu"
+      {...state}
       className="absolute inset-x-0 top-full animate-menu"
       onClick={(event) => (event.target as HTMLElement).closest("a") && onNavigate()}
     >
@@ -184,6 +185,7 @@ export function Header({ focused = false }: { focused?: boolean }) {
   const { signedIn } = useDemo();
   const [openAt, setOpenAt] = useState<string | null>(null);
   const open = openAt === pathname;
+  const menu = usePresence(open);
   const ref = useRef<HTMLElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const showUser = signedIn || pathname.startsWith("/account");
@@ -210,7 +212,7 @@ export function Header({ focused = false }: { focused?: boolean }) {
     cn("flex h-full items-center gap-1.5 border-b-2 text-sm font-medium transition-colors duration-300 hover:text-blue", active ? "border-blue text-blue" : "border-transparent hover:border-blue/40");
 
   return (
-    <header ref={ref} className="sticky top-0 z-40 border-b border-line bg-white">
+    <header ref={ref} style={{ viewTransitionName: "app-header" }} className="sticky top-0 z-40 border-b border-line bg-white">
       <div className="container-page flex h-16 items-center justify-between gap-4">
         <Logo />
         {focused ? (
@@ -260,7 +262,7 @@ export function Header({ focused = false }: { focused?: boolean }) {
           </>
         )}
       </div>
-      {open && <MegaMenu onNavigate={() => setOpenAt(null)} />}
+      {menu.present && <MegaMenu state={menu.props} onNavigate={() => setOpenAt(null)} />}
     </header>
   );
 }

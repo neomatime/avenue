@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type HTMLAttributes, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type AnimationEvent, type HTMLAttributes, type ReactNode } from "react";
 
 /** True once the element has been on screen. The ref goes on the element to watch. */
 export function useReveal<T extends Element>() {
@@ -19,7 +19,7 @@ export function useReveal<T extends Element>() {
 }
 
 /** A block whose bars (.grow-x, .grow-y) and late labels (.arrive) play when it scrolls into view. */
-export function Reveal({ as: Tag = "div", children, ...rest }: { as?: "div" | "ul" } & HTMLAttributes<HTMLElement>) {
+export function Reveal({ as: Tag = "div", children, ...rest }: { as?: "div" | "ul" | "ol" } & HTMLAttributes<HTMLElement>) {
   const [ref, shown] = useReveal<HTMLElement>();
   return (
     <Tag {...rest} ref={ref as never} data-revealed={shown}>
@@ -76,4 +76,23 @@ function Counter({ to, suffix }: { to: number; suffix: string }) {
 export function CountUp({ value }: { value: ReactNode }) {
   const match = typeof value === "number" || typeof value === "string" ? String(value).match(/^(\d+)(\D*)$/) : null;
   return match ? <Counter to={Number(match[1])} suffix={match[2]!} /> : <>{value}</>;
+}
+
+/**
+ * Keeps something on screen long enough to animate out. Render while `present`, put `props` on the
+ * animated element and style its [data-state="closed"].
+ */
+export function usePresence(open: boolean) {
+  const [present, setPresent] = useState(open);
+  if (open && !present) setPresent(true);
+  return {
+    present,
+    props: {
+      "data-state": open ? "open" : "closed",
+      inert: !open,
+      onAnimationEnd: (event: AnimationEvent) => {
+        if (!open && event.target === event.currentTarget) setPresent(false);
+      },
+    },
+  };
 }

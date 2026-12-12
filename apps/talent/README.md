@@ -45,6 +45,7 @@ listening on port 3200 first. For fresh screenshots, run `start`, then `screensh
 
 | Area | Routes |
 | --- | --- |
+| Sign in | `/sign-in` (shown first to anyone not signed in) |
 | Overview | `/overview` |
 | Opportunities | `/opportunities`, `/featured`, `/recently-added`, `/drafts`, `/archived`, `/create` (`?edit=id`), `/[id]` |
 | Candidates | `/candidates`, `/new`, `/import`, `/[id]` (`?edit=1`) |

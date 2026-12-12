@@ -1,6 +1,6 @@
 "use client";
 
-import { Alert, Checkbox, buttonClass } from "@avenue/ui";
+import { Alert, Checkbox, buttonClass, usePresence } from "@avenue/ui";
 import Link from "next/link";
 import { useState, useSyncExternalStore } from "react";
 import { useHydrated } from "@/features/demo-state";
@@ -14,10 +14,12 @@ const necessary: Consent = { preferences: false, analytics: false };
 export function CookieBanner() {
   const consent = useConsent();
   // The server cannot know the choice, so render nothing until the browser has read it.
-  if (!useHydrated() || consent) return null;
+  const hydrated = useHydrated();
+  const banner = usePresence(hydrated && !consent);
+  if (!banner.present) return null;
 
   return (
-    <section data-cookie-banner aria-label="Cookie notice" className="step-enter sticky bottom-0 z-40 border-t border-line bg-white shadow-raised">
+    <section {...banner.props} data-cookie-banner aria-label="Cookie notice" className="banner sticky bottom-0 z-40 border-t border-line bg-white shadow-raised">
       <div className="container-page flex flex-col gap-3 py-4 lg:flex-row lg:items-center lg:gap-8">
         <p className="flex-1 text-sm">
           <strong className="font-semibold">Your privacy.</strong> We use necessary browser storage to run this site. With your permission we also remember your preferences and, in future, measure how the site is used.{" "}

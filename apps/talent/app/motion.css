@@ -3,8 +3,6 @@
  * that change shape, and short exits. Follows the premium-standard skill.
  */
 @theme {
-  --ease-glide: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-cinema: cubic-bezier(0.76, 0, 0.18, 1);
   --animate-menu: menu-in 320ms var(--ease-glide);
   --animate-fade: fade 320ms var(--ease-glide);
   --animate-drawer: drawer 460ms var(--ease-glide);
@@ -32,12 +30,6 @@
   from {
     opacity: 0.01;
     translate: 0 18px;
-  }
-}
-@keyframes leave {
-  to {
-    opacity: 0;
-    translate: 0 -12px;
   }
 }
 @keyframes fade-out {
@@ -116,63 +108,8 @@ main tbody tr:nth-child(n + 5) {
   animation: rise-in 600ms var(--ease-glide) backwards;
 }
 
-/* The old screen lifts away while the header and sidebar hold still. */
-::view-transition {
-  pointer-events: none;
-}
-::view-transition-old(root) {
-  display: none;
-}
-::view-transition-new(root) {
-  animation: none;
-}
-::view-transition-old(.page-leave) {
-  animation: leave 240ms cubic-bezier(0.4, 0, 1, 1) both;
-}
-::view-transition-new(.page-arrive) {
-  animation: none; /* its sections rise by themselves */
-}
-::view-transition-group(talent-header) {
-  animation: none;
-  z-index: 100;
-}
-::view-transition-old(talent-header) {
-  display: none;
-}
-::view-transition-new(talent-header) {
-  animation: none;
-}
-
 /* ---- Charts and figures ---- */
 
-.grow-x {
-  transform-origin: left;
-  transition:
-    scale 1.2s var(--ease-glide) calc(250ms + var(--i, 0) * 80ms),
-    width 800ms var(--ease-glide);
-}
-.grow-y {
-  transform-origin: bottom;
-  transition:
-    scale 1.2s var(--ease-glide) calc(250ms + var(--i, 0) * 60ms),
-    height 800ms var(--ease-glide),
-    background-color 200ms;
-}
-.arrive {
-  transition:
-    opacity 700ms var(--ease-glide) calc(700ms + var(--i, 0) * 70ms),
-    translate 700ms var(--ease-glide) calc(700ms + var(--i, 0) * 70ms);
-}
-[data-revealed="false"] .grow-x {
-  scale: 0 1;
-}
-[data-revealed="false"] .grow-y {
-  scale: 1 0;
-}
-[data-revealed="false"] .arrive {
-  opacity: 0;
-  translate: 0 6px;
-}
 progress {
   animation: wipe 1.2s var(--ease-glide) 350ms backwards;
 }
@@ -216,11 +153,6 @@ progress {
   translate: -14px 0;
   transition-delay: 0s;
   transition-duration: 250ms;
-}
-
-/* The list dissolves at the bottom to say there is more below, since there is no scrollbar. */
-.fade-end {
-  mask-image: linear-gradient(black calc(100% - 1.75rem), transparent);
 }
 
 /* Groups inside the sidebar open and close by height. */
@@ -284,19 +216,13 @@ progress {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-delay: 0ms !important;
-    transition-duration: 0.01ms !important;
-    transition-delay: 0ms !important;
-    scroll-behavior: auto !important;
-  }
-  ::view-transition-group(*),
-  ::view-transition-old(*),
-  ::view-transition-new(*) {
-    animation: none !important;
+
+/* The sign-in photograph eases back into place while the words arrive over it. */
+.settle {
+  animation: settle 2.4s var(--ease-glide) backwards;
+}
+@keyframes settle {
+  from {
+    scale: 1.08;
   }
 }

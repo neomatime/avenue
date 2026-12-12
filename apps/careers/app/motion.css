@@ -5,7 +5,6 @@
  * Everything that moves on its own is skipped under reduced motion.
  */
 @theme {
-  --ease-glide: cubic-bezier(0.22, 1, 0.36, 1);
   --animate-menu: menu-in 380ms var(--ease-glide);
   --animate-fade: fade 320ms var(--ease-glide);
   --animate-drawer: drawer 460ms var(--ease-glide);
@@ -73,9 +72,46 @@
   animation: drawer-out 300ms cubic-bezier(0.4, 0, 1, 1) forwards;
 }
 
+/* Menus and banners that close leave as gently as they arrived. */
+.animate-menu[data-state="closed"],
+.animate-fade[data-state="closed"] {
+  animation: fade-out 200ms ease-in forwards;
+}
+.banner {
+  animation: surface 700ms var(--ease-glide) backwards;
+}
+.banner[data-state="closed"] {
+  animation: sink 320ms cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+@keyframes surface {
+  from {
+    translate: 0 100%;
+  }
+}
+@keyframes sink {
+  to {
+    opacity: 0;
+    translate: 0 100%;
+  }
+}
+
 /* Page change, application step, and list entrances. */
-.page-enter {
-  animation: rise-in 620ms var(--ease-glide) backwards;
+/* A new screen builds itself from the top, one section after another. */
+.page-enter > * {
+  animation: rise-in 800ms var(--ease-glide) 100ms backwards;
+}
+.page-enter > :nth-child(2) {
+  animation-delay: 180ms;
+}
+.page-enter > :nth-child(3) {
+  animation-delay: 260ms;
+}
+.page-enter > :nth-child(n + 4) {
+  animation-delay: 340ms;
+}
+/* The account navigation holds still between account screens; only the content beside it moves. */
+.page-enter > .account-frame {
+  animation: none;
 }
 .step-enter {
   animation: slide-in 560ms var(--ease-glide) backwards;
@@ -236,11 +272,3 @@ main {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-delay: 0ms !important;
-    transition-delay: 0ms !important;
-  }
-}

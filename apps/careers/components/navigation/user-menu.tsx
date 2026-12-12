@@ -1,6 +1,6 @@
 "use client";
 
-import { cn } from "@avenue/ui";
+import { cn, usePresence } from "@avenue/ui";
 import { Bookmark, ChevronDown, FileText, LogOut, Settings, ShieldCheck, User, Video } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -23,6 +23,7 @@ export function UserMenu() {
   const { profile, setSignedIn } = useDemo();
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const menu = usePresence(open);
   const trigger = useRef<HTMLButtonElement>(null);
   const name = `${profile.firstName} ${profile.lastName}`;
 
@@ -43,8 +44,8 @@ export function UserMenu() {
         </span>
         <ChevronDown aria-hidden="true" className={cn("size-4 transition-transform duration-500 ease-glide", open && "rotate-180")} />
       </button>
-      {open && (
-        <div id="user-menu" className="absolute right-0 top-full z-50 mt-3 w-64 animate-menu rounded-lg border border-line bg-white p-2 shadow-raised">
+      {menu.present && (
+        <div {...menu.props} id="user-menu" className="absolute right-0 top-full z-50 mt-3 w-64 animate-menu rounded-lg border border-line bg-white p-2 shadow-raised">
           <div className="flex items-center gap-3 px-2 py-2">
             <Avatar profile={profile} size={44} />
             <div className="min-w-0">
